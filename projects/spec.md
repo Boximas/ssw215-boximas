@@ -221,7 +221,7 @@ A `GuessJudgment` becomes a `suggestion` only if **all** of the following hold; 
 1. `verdict` is `misspelling` or `alternate_name`.
 2. `normalize(matched_name)` equals the normalized figure name or one of its normalized aliases (the model cannot "invent" a target).
 3. Confidence: `misspelling` requires `medium` or `high`; `alternate_name` requires `high`.
-4. For `misspelling` only: the best `difflib.SequenceMatcher` ratio between the normalized guess and any of {full name, surname, each alias} MUST be ≥ `MISSPELLING_MIN_SIMILARITY = 0.75`. (Stops the model from calling "Cicero" a misspelling of "Caesar".)
+4. For `misspelling` only: the best `difflib.SequenceMatcher` ratio between the normalized guess and any of {full name, surname, each alias} MUST be ≥ `MISSPELLING_MIN_SIMILARITY = 0.70`. (Stops the model from calling clearly unrelated names a misspelling while accepting close surname forms such as "Ceser" for Caesar.)
 - The `GuessSuggestion.suggested_name` MUST be the figure's canonical `name` from the database, and `explanation` the model's `reasoning` truncated to 200 characters.
 - Rationale: a false "match" leaks the answer and gifts a win; a false "no match" only costs one clue. All guardrails therefore fail closed toward `wrong`.
 

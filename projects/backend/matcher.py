@@ -7,7 +7,7 @@ from schemas.guess_outcome import GuessOutcome, GuessSuggestion
 from services.ai_service import AIServiceError, judge_guess
 
 
-MISSPELLING_MIN_SIMILARITY = 0.75
+MISSPELLING_MIN_SIMILARITY = 0.70
 
 
 def normalize(value: str) -> str:
