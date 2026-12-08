@@ -13,6 +13,7 @@ const guessForm = document.getElementById("guess-form");
 const guessInput = document.getElementById("guess-input");
 const guessBtn = document.getElementById("guess-btn");
 const skipBtn = document.getElementById("skip-btn");
+const giveUpBtn = document.getElementById("give-up-btn");
 const startBtn = document.getElementById("start-btn");
 const newRoundBtn = document.getElementById("new-round-btn");
 const statusMsg = document.getElementById("status-msg");
@@ -80,6 +81,19 @@ function updateControls() {
     isConfirming ||
     !currentRound ||
     currentRound.clues_revealed >= currentRound.total_clues;
+  giveUpBtn.disabled =
+    !isPlaying ||
+    isChecking ||
+    isConfirming ||
+    !currentRound ||
+    currentRound.clues_revealed < currentRound.total_clues;
+  giveUpBtn.classList.toggle(
+    "hidden",
+    !isPlaying ||
+      isConfirming ||
+      !currentRound ||
+      currentRound.clues_revealed < currentRound.total_clues
+  );
   startBtn.disabled = isChecking;
   newRoundBtn.disabled = isChecking;
   aiFallbackBtn.disabled = !isPlaying || isChecking;
@@ -432,6 +446,24 @@ async function skipClue() {
   setStatus("Another clue has appeared.");
 }
 
+async function giveUp() {
+  if (!currentRound || game.dataset.status !== "playing") return;
+  game.dataset.status = "checking";
+  setStatus("Revealing the answer…");
+  updateControls();
+  const response = await apiRequest(
+    "POST",
+    `/api/rounds/${currentRound.id}/giveup`
+  );
+  if (response.status !== 200 || !response.data) {
+    await handleRequestError(response);
+    return;
+  }
+  renderRound(response.data);
+  setStatus("Round ended. The figure has been revealed.");
+  await refreshHistory();
+}
+
 async function removeHistoryRound(roundId, button) {
   button.disabled = true;
   const response = await apiRequest("DELETE", `/api/rounds/${roundId}`);
@@ -460,6 +492,7 @@ guessInput.addEventListener("keydown", (event) => {
   }
 });
 skipBtn.addEventListener("click", skipClue);
+giveUpBtn.addEventListener("click", giveUp);
 confirmYesBtn.addEventListener("click", () => confirmSuggestion(true));
 confirmNoBtn.addEventListener("click", () => confirmSuggestion(false));
 aiFallbackBtn.addEventListener("click", () => {

@@ -342,6 +342,11 @@ button:disabled {
   margin-top: 0.9rem;
 }
 
+.give-up-btn {
+  margin-top: 0.9rem;
+  margin-left: 0.5rem;
+}
+
 .status-msg {
   min-height: 1.5rem;
   margin-top: 0.9rem;

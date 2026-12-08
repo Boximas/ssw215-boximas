@@ -101,6 +101,7 @@
 - Guess chips: `<ul id="guess-list">`, each wrong guess an `<li class="chip chip--wrong">`.
 - Guess form: `<form id="guess-form">` with input `id="guess-input"` (`maxlength="60"`), a `<label>` "Your guess", and submit button `id="guess-btn"` labelled "Guess".
 - Skip button: `id="skip-btn"` labelled "Skip to next clue".
+- Give Up button: `id="give-up-btn"` labelled "Give Up", visible only while a round is playing and all 6 clues are revealed.
 - **AI loading indicator (new):** `<span id="ai-spinner" class="spinner hidden" aria-hidden="true">` inside the guess form. The spinner MUST be pure CSS (`@keyframes` rotation) and MUST respect `prefers-reduced-motion` (no rotation, pulsing text only).
 - Status message: `<p id="status-msg" aria-live="polite">`; gets `.is-error` when showing a server error.
 - **Suggestion panel (new):** `<section id="suggestion-panel" class="hidden" aria-live="polite">` with heading "Did you mean…?" containing:
@@ -130,6 +131,7 @@
   - Show "Close! Confirm your answer below."
 - **Confirm (new):** "Yes" MUST call `POST /api/rounds/<id>/confirmation` with `{"accept": true}`; "No" with `{"accept": false}`. Both buttons MUST be disabled while the request is in flight. On 200, hide the suggestion panel, clear the input, remove `readonly` and `.input--suggested`, and render the returned outcome exactly as above. A declined suggestion shows "Counted as typed. Here's another clue." (or the lost state on clue 6).
 - "Skip to next clue" MUST reveal the next clue without a chip and MUST be disabled at 6 clues and while "confirming".
+- "Give Up" MUST call `POST /api/rounds/<id>/giveup` only when `clues_revealed == 6`; on 200 it MUST render the round as lost, reveal the figure, score 0, refresh history, and reset the streak.
 - `data-revealed` MUST NOT exceed `data-total`.
 - In "won" and "lost", the guess form, skip, and confirm buttons MUST be disabled until "New Round".
 - Buttons MUST have distinct `:hover`, `:focus-visible`, `:active`, and `:disabled` states in `style.css`.
@@ -185,6 +187,7 @@
 | `POST /api/rounds/<int:id>/guesses` — **the single AI route** | 200 guess result | 400, 404, 409, 502, 503, 504 |
 | `POST /api/rounds/<int:id>/confirmation` — **new, no AI** | 200 guess result (`correct` or `wrong`) | 400, 404, 409 |
 | `POST /api/rounds/<int:id>/skip` | 200 round | 400, 404, 409 |
+| `POST /api/rounds/<int:id>/giveup` | 200 round | 400, 404, 409 |
 | `DELETE /api/rounds/<int:id>` | 204 | 400, 404 |
 
 - Request body for guesses: `{"guess": str, "ai": bool (optional, default true)}`.
@@ -213,6 +216,7 @@
   - `accept: true` → `pending_guess` appended to guesses, status "won", score = 7 − clues_revealed, `ai_assisted` 1, finished_at set, pending columns cleared → outcome `correct`.
   - `accept: false` → treated exactly like a `wrong` guess using `pending_guess`, pending columns cleared → outcome `wrong`.
 - **Skip:** 400 `round_finished` if not playing; 409 `confirmation_pending` if pending; 400 `no_more_clues` at 6; otherwise clues_revealed + 1.
+- **Give Up:** 404 `round_not_found`; 400 `round_finished` if not playing; 409 `confirmation_pending` if pending; 400 `give_up_too_early` before clue 6; otherwise status becomes `"lost"`, score becomes 0, `finished_at` is set, pending columns are cleared, and the reveal is returned.
 - **Delete:** 404 if missing; 400 `round_in_progress` if playing; otherwise delete and 204.
 - Unknown `/api/...` paths → JSON 404 `not_found`; wrong method → JSON 405 `method_not_allowed`.
 
@@ -359,6 +363,9 @@ Rules:
 - [x] A Sprint 2 `mystery_figure.db` upgrades on startup (new columns added) with all old rounds intact.
 - [x] Network tab: no response for a playing round contains the figure name **unless** it has a verified `pending_suggestion`.
 - [x] `git log --oneline` shows atomic, imperative commits for the AI work.
+- [x] The Give Up button appears only after all 6 clues are revealed.
+- [x] Posting give-up before clue 6 returns 400 `give_up_too_early`.
+- [x] Give-up on clue 6 ends the round as lost with score 0 and reveals the figure.
 
 ## 5. Commit Plan
 1. Add openai, pydantic, and python-dotenv to requirements and create .env.example

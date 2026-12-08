@@ -397,6 +397,38 @@ def skip_clue(round_id: int):
     return jsonify(public_round(get_round_record(round_id))), 200
 
 
+@app.post("/api/rounds/<int:round_id>/giveup")
+def give_up_round(round_id: int):
+    round_data, error = find_round(round_id)
+    if error:
+        return error
+    if round_data["status"] != "playing":
+        return error_response("round_finished", "This round is already finished.", 400)
+    if round_data["pending_suggestion"] is not None:
+        return error_response(
+            "confirmation_pending",
+            "Confirm or decline the pending suggestion first.",
+            409,
+        )
+    if round_data["clues_revealed"] < 6:
+        return error_response(
+            "give_up_too_early",
+            "Give up is available after all 6 clues are revealed.",
+            400,
+        )
+    with db.connect() as connection:
+        connection.execute(
+            """
+            UPDATE rounds
+            SET status = 'lost', score = 0, finished_at = ?,
+                pending_guess = NULL, pending_json = NULL, ai_assisted = 0
+            WHERE id = ?
+            """,
+            (timestamp(), round_id),
+        )
+    return jsonify(public_round(get_round_record(round_id))), 200
+
+
 @app.delete("/api/rounds/<int:round_id>")
 def delete_round(round_id: int):
     round_data, error = find_round(round_id)
