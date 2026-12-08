@@ -79,21 +79,42 @@
                 <button id="guess-btn" type="submit" class="btn btn--primary" disabled>
                   Guess
                 </button>
+                <span id="ai-spinner" class="spinner hidden" aria-hidden="true"></span>
               </div>
             </form>
 
             <button id="skip-btn" type="button" class="btn btn--secondary skip-btn" disabled>
               Skip to next clue
             </button>
+            <button id="ai-fallback-btn" type="button" class="btn btn--secondary hidden">
+              Submit without spellcheck
+            </button>
 
           </section>
 
           <p id="status-msg" class="status-msg" aria-live="polite"></p>
 
+          <section id="suggestion-panel" class="panel-surface suggestion-panel hidden" aria-live="polite">
+            <h3>Did you mean…?</h3>
+            <p id="suggestion-name"></p>
+            <span id="suggestion-kind" class="badge"></span>
+            <p id="suggestion-original"></p>
+            <p id="suggestion-explanation"></p>
+            <div class="suggestion-actions">
+              <button id="confirm-yes-btn" type="button" class="btn btn--primary">
+                Yes, that's my answer
+              </button>
+              <button id="confirm-no-btn" type="button" class="btn btn--secondary">
+                No, count my guess as typed
+              </button>
+            </div>
+          </section>
+
           <section id="reveal-panel" class="panel-surface reveal-panel hidden" aria-live="polite">
             <h3 id="reveal-name">Reveal</h3>
             <p id="reveal-text" class="reveal__text"></p>
             <p id="reveal-score" class="reveal__score"></p>
+            <span class="badge badge--ai hidden">Spellcheck assist</span>
             <button id="new-round-btn" type="button" class="btn btn--primary">
               New Round
             </button>

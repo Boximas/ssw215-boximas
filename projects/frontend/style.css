@@ -35,6 +35,9 @@
   --wrong-chip-border: rgba(239, 68, 68, 0.5);
   --wrong-chip-text: #fecaca;
   --button-hover-shadow: rgba(56, 189, 248, 0.18);
+  --suggest: #fbbf24;
+  --suggest-surface: rgba(251, 191, 36, 0.10);
+  --suggest-border: rgba(251, 191, 36, 0.65);
   --progress: 0%;
 }
 
@@ -417,6 +420,89 @@ button:disabled {
   padding: 1rem 0 2rem;
   text-align: center;
   color: var(--muted);
+}
+
+.status-msg.is-error,
+.guess-input.input--invalid {
+  color: var(--incorrect);
+  border-color: var(--incorrect);
+}
+
+.guess-input.input--suggested {
+  background: var(--suggest-surface);
+  border-color: var(--suggest-border);
+  color: var(--text);
+  cursor: default;
+}
+
+.suggestion-panel {
+  margin-top: 1rem;
+  border-color: var(--suggest-border);
+  background: var(--suggest-surface);
+  animation: clue-in 0.25s ease;
+}
+
+.suggestion-panel p {
+  margin: 0.5rem 0;
+}
+
+.suggestion-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin: 0.25rem 0;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--suggest-border);
+  border-radius: 999px;
+  background: var(--suggest-surface);
+  color: var(--suggest);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.badge--ai {
+  margin: 0.5rem 0;
+  border-color: var(--accent);
+  background: var(--surface-alt);
+  color: var(--accent);
+}
+
+.spinner {
+  display: inline-block;
+  flex: 0 0 1.25rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 0.2rem solid var(--progress-track);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spinner-spin 0.8s linear infinite;
+}
+
+@keyframes spinner-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+    border-color: var(--accent);
+  }
+
+  .clue-card,
+  .suggestion-panel,
+  .progress__fill {
+    animation: none;
+    transition: none;
+  }
 }
 
 @media (max-width: 48rem) {
