@@ -45,7 +45,7 @@ input {
   font: inherit;
 }
 
-.is-hidden {
+.hidden {
   display: none;
 }
 

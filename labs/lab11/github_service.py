@@ -36,4 +36,4 @@ def fetch_readme(owner: str, repo: str) -> str:
     if not response.ok:
         raise GitHubServiceError("GitHub could not return the README")
 
-    return response.text[:400000]
+    return response.text[:4000]

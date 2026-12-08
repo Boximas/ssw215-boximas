@@ -87,12 +87,14 @@ if (addProjectButton) {
     const article = document.createElement('article');
     article.className = 'card';
     article.dataset.projectId = String(project.id);
+    const authorName = project.author || '';
     article.innerHTML = `
       <div class="card-header">
         <h3 class="card-title">${escapeHtml(project.title)}</h3>
         <span class="trending-badge hidden">Trending</span>
       </div>
       <p>${escapeHtml(project.description)}</p>
+      <p class="card-author">by ${escapeHtml(authorName)}</p>
       <div class="card-actions">
         <button class="upvote-btn" type="button">Upvote</button>
         <span class="like-count">${project.likes}</span>

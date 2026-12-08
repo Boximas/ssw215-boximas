@@ -12,6 +12,7 @@ from ai_service import (
     extract_project_details,
     get_github_draft,
     refine_github_draft,
+    refine_github_draft_blind,
 )
 from github_service import (
     GitHubServiceError,
@@ -250,6 +251,29 @@ def refine_github_import():
 
     try:
         draft = refine_github_draft(session_id, feedback.strip())
+    except GitSessionNotFoundError:
+        return jsonify({"error": "Draft session not found"}), 404
+    except ModelRefusalError as error:
+        return jsonify({"error": str(error)}), 422
+    except ProviderUnavailableError as error:
+        return jsonify({"error": str(error)}), 503
+
+    return jsonify(draft), 200
+
+
+@app.route("/api/projects/git-refine-blind", methods=["POST"])
+def refine_github_import_blind():
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"error": "Session ID and feedback are required"}), 400
+
+    session_id = data.get("session_id")
+    feedback = data.get("feedback")
+    if not isinstance(session_id, str) or not isinstance(feedback, str):
+        return jsonify({"error": "Session ID and feedback are required"}), 400
+
+    try:
+        draft = refine_github_draft_blind(session_id, feedback)
     except GitSessionNotFoundError:
         return jsonify({"error": "Draft session not found"}), 404
     except ModelRefusalError as error:

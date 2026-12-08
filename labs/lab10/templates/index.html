@@ -64,7 +64,15 @@
           <label class="filter-label" for="github-feedback">Feedback</label>
           <textarea id="github-feedback" rows="3"></textarea>
           <button id="github-feedback-btn" type="button">Send feedback</button>
+          <button id="github-blind-feedback-btn" type="button">Refine without history</button>
           <button id="github-approve-btn" type="button">Approve and save</button>
+          <div class="github-blind-preview hidden" id="github-blind-preview" aria-live="polite">
+            <h4>Blind refinement preview (not saved)</h4>
+            <p><strong>Title:</strong> <span id="github-blind-title"></span></p>
+            <p><strong>Summary:</strong> <span id="github-blind-summary"></span></p>
+            <p><strong>Technologies:</strong> <span id="github-blind-technologies"></span></p>
+            <p><strong>Difficulty:</strong> <span id="github-blind-difficulty"></span></p>
+          </div>
         </section>
 
         <div class="smart-create" aria-label="Create a project from notes">
