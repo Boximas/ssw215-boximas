@@ -52,7 +52,7 @@ def _get_client():
     global _client
     if _client is not None:
         return _client
-    api_key = os.getenv("OPENAI_API_KEY")
+    api_key = os.getenv("OPENAI_API_KEY", "").strip()
     if not api_key:
         raise AIServiceError(
             "ai_not_configured",
