@@ -220,5 +220,11 @@ provider.
 - [X] Deleting instance/portfolio.db and restarting rebuilds the table with the
 difficulty column.
 
+## 5. Verification
+- V1 — The function that fetches a README (______) MUST return at most 4000 characters,
+however
+long the README it receives is, and MUST be provable without a network request.
+This rule MUST have a test that fails when the behaviour it names is removed.
+
 ## 5. Audit Protocol
 - Inspect the generated code line by line with `git diff --staged` before committing.
