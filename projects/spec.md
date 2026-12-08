@@ -358,7 +358,7 @@ Rules:
 - [x] Every guess prints one log line with round ID, guess, rules result, AI verdict/confidence, similarity, final result, and latency.
 - [x] A Sprint 2 `mystery_figure.db` upgrades on startup (new columns added) with all old rounds intact.
 - [x] Network tab: no response for a playing round contains the figure name **unless** it has a verified `pending_suggestion`.
-- [ ] `git log --oneline` shows atomic, imperative commits for the AI work.
+- [x] `git log --oneline` shows atomic, imperative commits for the AI work.
 
 ## 5. Commit Plan
 1. Add openai, pydantic, and python-dotenv to requirements and create .env.example
