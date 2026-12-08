@@ -26,6 +26,22 @@ def connect() -> Iterator[sqlite3.Connection]:
 def init_db() -> None:
     with connect() as connection:
         connection.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
+        round_columns = {
+            row["name"]
+            for row in connection.execute("PRAGMA table_info(rounds)").fetchall()
+        }
+        migrations = (
+            ("pending_guess", "ALTER TABLE rounds ADD COLUMN pending_guess TEXT"),
+            ("pending_json", "ALTER TABLE rounds ADD COLUMN pending_json TEXT"),
+            (
+                "ai_assisted",
+                "ALTER TABLE rounds ADD COLUMN ai_assisted INTEGER NOT NULL DEFAULT 0 "
+                "CHECK (ai_assisted IN (0,1))",
+            ),
+        )
+        for column_name, statement in migrations:
+            if column_name not in round_columns:
+                connection.execute(statement)
         figure_count = connection.execute("SELECT COUNT(*) FROM figures").fetchone()[0]
         if figure_count == 0:
             figures = json.loads(SEED_PATH.read_text(encoding="utf-8"))
@@ -59,4 +75,9 @@ def figure_from_row(row: sqlite3.Row) -> dict:
 def round_from_row(row: sqlite3.Row) -> dict:
     round_data = dict(row)
     round_data["guesses"] = json.loads(round_data.pop("guesses_json"))
+    pending_json = round_data.get("pending_json")
+    if pending_json:
+        round_data["pending_suggestion"] = json.loads(pending_json)
+    else:
+        round_data["pending_suggestion"] = None
     return round_data

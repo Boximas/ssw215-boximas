@@ -88,5 +88,20 @@
     ],
     "reveal": "Charles Darwin (1809–1882) was an English naturalist whose observations during the voyage of HMS Beagle led to groundbreaking ideas about evolution. He proposed natural selection as the mechanism of evolutionary change, which transformed biology and challenged many long-held beliefs. His work remains foundational to modern science.",
     "aliases": ["darwin", "charles robert darwin"]
+  },
+  {
+    "id": 7,
+    "slug": "joan-of-arc",
+    "name": "Joan of Arc",
+    "clues": [
+      "I led French forces during the Hundred Years' War despite having no formal military training.",
+      "I said divine visions guided me to support the Dauphin Charles VII.",
+      "I helped lift the siege of Orléans in 1429.",
+      "I was a peasant girl who became a military and religious icon.",
+      "I was tried for heresy and burned at the stake in Rouen.",
+      "I am the famous French saint known as the Maid of Orléans."
+    ],
+    "reveal": "Joan of Arc (c. 1412–1431) was a French peasant girl who led armies for Charles VII during the Hundred Years' War. Her success at Orléans and role in the coronation campaign made her a national icon. She was later tried for heresy and executed, but was canonized in 1920.",
+    "aliases": ["the maid of orleans", "jeanne d'arc"]
   }
 ]

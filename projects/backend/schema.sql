@@ -15,5 +15,8 @@ CREATE TABLE IF NOT EXISTS rounds (
     guesses_json TEXT NOT NULL DEFAULT '[]',
     score INTEGER CHECK (score IS NULL OR score BETWEEN 0 AND 6),
     created_at TEXT NOT NULL,
-    finished_at TEXT
+    finished_at TEXT,
+    pending_guess TEXT,
+    pending_json TEXT,
+    ai_assisted INTEGER NOT NULL DEFAULT 0 CHECK (ai_assisted IN (0,1))
 );

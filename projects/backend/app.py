@@ -5,14 +5,18 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from flask import Flask, abort, jsonify, request, send_from_directory
+from dotenv import load_dotenv
 
 import db
-from matcher import check_guess, normalize
+from matcher import evaluate_guess, normalize
+from schemas.guess_outcome import GuessSuggestion
+from services.ai_service import AIServiceError
 
 
 FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
 app = Flask(__name__, static_folder=None)
 app.logger.setLevel(logging.INFO)
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 db.init_db()
 
 
@@ -47,6 +51,11 @@ def public_round(round_data: dict) -> dict:
     clues = figure["clues"][: round_data["clues_revealed"]]
     if not playing:
         clues = figure["clues"]
+    pending_suggestion = None
+    if playing and round_data.get("pending_suggestion"):
+        pending_suggestion = GuessSuggestion.model_validate(
+            round_data["pending_suggestion"]
+        ).model_dump()
     return {
         "id": round_data["id"],
         "status": round_data["status"],
@@ -56,6 +65,8 @@ def public_round(round_data: dict) -> dict:
         "guesses": round_data["guesses"],
         "score": round_data["score"],
         "correct": None if playing else round_data["status"] == "won",
+        "ai_assisted": bool(round_data["ai_assisted"]) if not playing else False,
+        "pending_suggestion": pending_suggestion,
         "figure": (
             None
             if playing
@@ -133,7 +144,8 @@ def create_round():
         connection.execute(
             """
             UPDATE rounds
-            SET status = 'lost', score = 0, finished_at = ?
+            SET status = 'lost', score = 0, finished_at = ?,
+                pending_guess = NULL, pending_json = NULL, ai_assisted = 0
             WHERE status = 'playing'
             """,
             (now,),
@@ -184,12 +196,23 @@ def submit_guess(round_id: int):
         return error_response(
             "guess_too_long", "Guess must be 60 characters or fewer.", 400, "guess"
         )
+    use_ai = body.get("ai", True)
+    if not isinstance(use_ai, bool):
+        return error_response(
+            "invalid_ai_flag", "AI flag must be a boolean.", 400, "ai"
+        )
 
     round_data, error = find_round(round_id)
     if error:
         return error
     if round_data["status"] != "playing":
         return error_response("round_finished", "This round is already finished.", 400)
+    if round_data["pending_suggestion"] is not None:
+        return error_response(
+            "confirmation_pending",
+            "Confirm or decline the pending suggestion first.",
+            409,
+        )
     normalized_guess = normalize(guess)
     if any(
         normalize(existing) == normalized_guess
@@ -199,14 +222,38 @@ def submit_guess(round_id: int):
             "duplicate_guess", "You already guessed that.", 400, "guess"
         )
 
-    match = check_guess(guess, round_data["figure"])
-    app.logger.info("Round %s guess %r match=%s", round_id, guess, match)
+    outcome = evaluate_guess(
+        guess,
+        round_data["figure"],
+        use_ai,
+        round_id,
+    )
+
+    if outcome.result == "suggestion":
+        with db.connect() as connection:
+            connection.execute(
+                "UPDATE rounds SET pending_guess = ?, pending_json = ? WHERE id = ?",
+                (
+                    guess,
+                    json.dumps(outcome.suggestion.model_dump(), ensure_ascii=False),
+                    round_id,
+                ),
+            )
+        updated_round = get_round_record(round_id)
+        return jsonify(
+            {
+                "outcome": "suggestion",
+                "match": None,
+                "round": public_round(updated_round),
+            }
+        ), 200
+
     guesses = [*round_data["guesses"], guess]
     new_status = round_data["status"]
     clues_revealed = round_data["clues_revealed"]
     score = round_data["score"]
     finished_at = round_data["finished_at"]
-    if match:
+    if outcome.result == "correct":
         new_status = "won"
         score = 7 - clues_revealed
         finished_at = timestamp()
@@ -222,7 +269,8 @@ def submit_guess(round_id: int):
             """
             UPDATE rounds
             SET status = ?, clues_revealed = ?, guesses_json = ?, score = ?,
-                finished_at = ?
+                finished_at = ?, ai_assisted = 0,
+                pending_guess = NULL, pending_json = NULL
             WHERE id = ?
             """,
             (
@@ -235,7 +283,95 @@ def submit_guess(round_id: int):
             ),
         )
     updated_round = get_round_record(round_id)
-    return jsonify({"match": match, "round": public_round(updated_round)}), 200
+    return jsonify(
+        {
+            "outcome": outcome.result,
+            "match": outcome.result == "correct",
+            "round": public_round(updated_round),
+        }
+    ), 200
+
+
+@app.post("/api/rounds/<int:round_id>/confirmation")
+def confirm_guess(round_id: int):
+    body = request.get_json(silent=True)
+    if not isinstance(body, dict):
+        return error_response("invalid_body", "A JSON object is required.", 400)
+    accept = body.get("accept")
+    if not isinstance(accept, bool):
+        return error_response(
+            "invalid_accept", "Accept must be a boolean.", 400, "accept"
+        )
+
+    round_data, error = find_round(round_id)
+    if error:
+        return error
+    if round_data["status"] != "playing":
+        return error_response("round_finished", "This round is already finished.", 400)
+    if round_data["pending_suggestion"] is None:
+        return error_response(
+            "no_pending_confirmation",
+            "There is no pending suggestion to confirm.",
+            409,
+        )
+
+    pending_guess = round_data["pending_guess"]
+    if accept:
+        guesses = [*round_data["guesses"], pending_guess]
+        score = 7 - round_data["clues_revealed"]
+        with db.connect() as connection:
+            connection.execute(
+                """
+                UPDATE rounds
+                SET status = 'won', guesses_json = ?, score = ?, finished_at = ?,
+                    pending_guess = NULL, pending_json = NULL, ai_assisted = 1
+                WHERE id = ?
+                """,
+                (
+                    json.dumps(guesses, ensure_ascii=False),
+                    score,
+                    timestamp(),
+                    round_id,
+                ),
+            )
+        updated_round = get_round_record(round_id)
+        return jsonify(
+            {"outcome": "correct", "match": True, "round": public_round(updated_round)}
+        ), 200
+
+    guesses = [*round_data["guesses"], pending_guess]
+    clues_revealed = round_data["clues_revealed"]
+    if clues_revealed == 6:
+        status = "lost"
+        score = 0
+        finished_at = timestamp()
+    else:
+        status = "playing"
+        score = None
+        clues_revealed += 1
+        finished_at = None
+    with db.connect() as connection:
+        connection.execute(
+            """
+            UPDATE rounds
+            SET status = ?, clues_revealed = ?, guesses_json = ?, score = ?,
+                finished_at = ?, pending_guess = NULL, pending_json = NULL,
+                ai_assisted = 0
+            WHERE id = ?
+            """,
+            (
+                status,
+                clues_revealed,
+                json.dumps(guesses, ensure_ascii=False),
+                score,
+                finished_at,
+                round_id,
+            ),
+        )
+    updated_round = get_round_record(round_id)
+    return jsonify(
+        {"outcome": "wrong", "match": False, "round": public_round(updated_round)}
+    ), 200
 
 
 @app.post("/api/rounds/<int:round_id>/skip")
@@ -245,6 +381,12 @@ def skip_clue(round_id: int):
         return error
     if round_data["status"] != "playing":
         return error_response("round_finished", "This round is already finished.", 400)
+    if round_data["pending_suggestion"] is not None:
+        return error_response(
+            "confirmation_pending",
+            "Confirm or decline the pending suggestion first.",
+            409,
+        )
     if round_data["clues_revealed"] >= 6:
         return error_response("no_more_clues", "No more clues are available.", 400)
     with db.connect() as connection:
@@ -291,6 +433,11 @@ def handle_method_not_allowed(_error):
     return error_response(
         "method_not_allowed", "This method is not allowed for this resource.", 405
     )
+
+
+@app.errorhandler(AIServiceError)
+def handle_ai_service_error(error):
+    return error_response(error.code, error.message, error.http_status)
 
 
 @app.errorhandler(Exception)
