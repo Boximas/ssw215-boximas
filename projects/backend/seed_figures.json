@@ -3,105 +3,1288 @@
     "id": 1,
     "slug": "julius-caesar",
     "name": "Julius Caesar",
+    "difficulty": "Easy",
     "clues": [
-      "I was assassinated by members of the Senate in the Roman Forum.",
-      "I crossed the Rubicon with my legions and seized power in Rome.",
-      "I was a Roman general whose title of dictator reshaped the Republic.",
-      "My family name became shorthand for a political strongman in later centuries.",
-      "I ruled in the first century BC and was famed for my military campaigns in Gaul.",
-      "I was a celebrated Roman statesman and conqueror of Gaul."
+      "As a young man I was captured by pirates, and I later had them crucified.",
+      "I formed the First Triumvirate with Pompey and Crassus.",
+      "I conquered Gaul and wrote my own account of the campaigns.",
+      "I crossed the Rubicon with my legions, starting a civil war.",
+      "I was named dictator for life shortly before the Ides of March.",
+      "I was stabbed to death by senators, including Brutus, in 44 BC."
     ],
     "reveal": "Julius Caesar (100–44 BC) was a Roman general and statesman whose rise to power transformed the Roman Republic into an empire. He conquered Gaul, crossed the Rubicon, and was later assassinated by senators fearing his authority. His name became a byword for political ambition and power.",
-    "aliases": ["caesar", "gaius julius caesar"]
+    "aliases": [
+      "caesar",
+      "gaius julius caesar"
+    ]
   },
   {
     "id": 2,
     "slug": "cleopatra",
     "name": "Cleopatra",
+    "difficulty": "Easy",
     "clues": [
-      "My alliance with Julius Caesar and Mark Antony shaped Roman politics.",
-      "I ruled Egypt and was famously depicted with a golden serpent headdress.",
-      "I was the last active ruler of the Ptolemaic Kingdom.",
-      "I was known for my intelligence, diplomacy, and strategic marriages.",
-      "I lived in the first century BC and had a complex relationship with Rome.",
-      "I was the legendary queen of ancient Egypt."
+      "I was the first of my Macedonian-Greek dynasty known to speak Egyptian.",
+      "I bore a son, Caesarion, to a Roman dictator.",
+      "My fleet withdrew from the Battle of Actium in 31 BC.",
+      "I became the partner and ally of Mark Antony.",
+      "Legend says I died from the bite of an asp.",
+      "I was the last queen of Ptolemaic Egypt, and its most famous."
     ],
     "reveal": "Cleopatra (c. 69–30 BC) was the last active ruler of Ptolemaic Egypt. She forged alliances with Roman leaders Julius Caesar and Mark Antony, and her political maneuvering helped shape the fate of the Roman Republic. Her life became intertwined with legend, romance, and the end of Roman rule in Egypt.",
-    "aliases": ["cleopatra vii", "queen cleopatra"]
+    "aliases": [
+      "cleopatra vii",
+      "queen cleopatra"
+    ]
   },
   {
     "id": 3,
     "slug": "ada-lovelace",
     "name": "Ada Lovelace",
+    "difficulty": "Normal",
     "clues": [
-      "I wrote notes that described how a machine could manipulate symbols beyond mere calculation.",
-      "My work on Charles Babbage's Analytical Engine is often called the first computer program.",
-      "I was an English mathematician and writer in the 1800s.",
-      "I was the daughter of famed poet Lord Byron.",
-      "I published notes on a proposed computing machine in 1843.",
-      "I am remembered as a visionary pioneer of computing."
+      "My mother pushed me toward mathematics to steer me away from my father's temperament.",
+      "I was tutored by the mathematician Augustus De Morgan.",
+      "My notes on a translated article ended up about three times longer than the article itself.",
+      "I suggested a machine might one day compose music.",
+      "I was the daughter of the poet Lord Byron.",
+      "My notes on Babbage's Analytical Engine are often called the first computer program."
     ],
     "reveal": "Ada Lovelace (1815–1852) was an English mathematician and writer who published notes on Charles Babbage's Analytical Engine. Her work imagined machines that could do more than arithmetic, including symbolic reasoning and algorithmic creativity. She is often celebrated as a visionary pioneer of computing.",
-    "aliases": ["ada byron", "augusta ada king"]
+    "aliases": [
+      "ada byron",
+      "augusta ada king"
+    ]
   },
   {
     "id": 4,
     "slug": "marie-curie",
     "name": "Marie Curie",
+    "difficulty": "Easy",
     "clues": [
-      "I won Nobel Prizes in both physics and chemistry, a rare achievement.",
-      "I conducted groundbreaking research on radioactivity during the early 1900s.",
-      "I was a Polish-born physicist and chemist who worked in France.",
-      "My research led to advances in medicine and nuclear physics.",
-      "I studied uranium and discovered polonium and radium.",
-      "I am one of the most famous scientists in modern history."
+      "I studied at a secret 'Flying University' in Warsaw.",
+      "I helped coin the word 'radioactivity.'",
+      "In the First World War I equipped mobile X-ray units nicknamed 'little Curies.'",
+      "I named one of the elements I discovered after my homeland, Poland.",
+      "I was the first woman to win a Nobel Prize and the first person to win two.",
+      "I was the Polish-French scientist famous for pioneering research on radioactivity."
     ],
     "reveal": "Marie Curie (1867–1934) was a Polish-born physicist and chemist who conducted pioneering research on radioactivity. She discovered polonium and radium and was the first person to win two Nobel Prizes in different scientific fields. Her work transformed science and medicine, and she remains a defining figure in modern research.",
-    "aliases": ["maria sklodowska curie", "curie"]
+    "aliases": [
+      "maria sklodowska curie",
+      "curie"
+    ]
   },
   {
     "id": 5,
     "slug": "abraham-lincoln",
     "name": "Abraham Lincoln",
+    "difficulty": "Easy",
     "clues": [
-      "I was assassinated at Ford's Theatre in 1865.",
-      "I served as the 16th president of the United States during the Civil War.",
-      "I delivered the Gettysburg Address in 1863.",
-      "I led the Union in the American Civil War.",
-      "I was a lawyer before entering politics.",
-      "I was one of the most famous American presidents."
+      "I was largely self-taught and worked as a rail-splitter and shopkeeper in Illinois.",
+      "My 1858 debates with Stephen Douglas made me nationally known.",
+      "I issued the Emancipation Proclamation in 1863.",
+      "My short speech at Gettysburg became one of the most famous in American history.",
+      "I was the 16th U.S. president and led the Union through the Civil War.",
+      "I was shot by John Wilkes Booth at Ford's Theatre in 1865."
     ],
     "reveal": "Abraham Lincoln (1809–1865) was the 16th president of the United States and led the Union through the Civil War. He signed the Emancipation Proclamation and delivered the Gettysburg Address, helping redefine the meaning of freedom in America. His presidency is remembered for both national survival and the abolition of slavery.",
-    "aliases": ["lincoln", "abe lincoln"]
+    "aliases": [
+      "lincoln",
+      "abe lincoln"
+    ]
   },
   {
     "id": 6,
     "slug": "charles-darwin",
     "name": "Charles Darwin",
+    "difficulty": "Normal",
     "clues": [
-      "I traveled on HMS Beagle and observed species variation across the globe.",
-      "My theory of evolution by natural selection changed how people understood life.",
-      "I was an English naturalist and biologist from the 19th century.",
-      "My book On the Origin of Species was published in 1859.",
-      "I studied finches and other organisms in the Galápagos Islands.",
-      "I developed a theory that transformed biology."
+      "I abandoned medical studies in Edinburgh because I couldn't stand surgery.",
+      "I spent eight years studying barnacles.",
+      "Alfred Russel Wallace's similar theory pushed me to publish my own.",
+      "I sailed around the world aboard HMS Beagle as a young naturalist.",
+      "I studied finches and tortoises in the Galápagos Islands.",
+      "I wrote On the Origin of Species and proposed evolution by natural selection."
     ],
     "reveal": "Charles Darwin (1809–1882) was an English naturalist whose observations during the voyage of HMS Beagle led to groundbreaking ideas about evolution. He proposed natural selection as the mechanism of evolutionary change, which transformed biology and challenged many long-held beliefs. His work remains foundational to modern science.",
-    "aliases": ["darwin", "charles robert darwin"]
+    "aliases": [
+      "darwin",
+      "charles robert darwin"
+    ]
   },
   {
     "id": 7,
     "slug": "joan-of-arc",
     "name": "Joan of Arc",
+    "difficulty": "Normal",
     "clues": [
-      "I led French forces during the Hundred Years' War despite having no formal military training.",
-      "I said divine visions guided me to support the Dauphin Charles VII.",
-      "I helped lift the siege of Orléans in 1429.",
-      "I was a peasant girl who became a military and religious icon.",
-      "I was tried for heresy and burned at the stake in Rouen.",
-      "I am the famous French saint known as the Maid of Orléans."
+      "I was born in the village of Domrémy.",
+      "I said I heard the voices of Saints Michael, Catherine, and Margaret.",
+      "I was captured by the Burgundians at Compiègne and handed to the English.",
+      "I helped bring the Dauphin to his coronation at Reims.",
+      "I was burned at the stake in Rouen in 1431 and later declared a saint.",
+      "I am known as the Maid of Orléans."
     ],
     "reveal": "Joan of Arc (c. 1412–1431) was a French peasant girl who led armies for Charles VII during the Hundred Years' War. Her success at Orléans and role in the coronation campaign made her a national icon. She was later tried for heresy and executed, but was canonized in 1920.",
-    "aliases": ["the maid of orleans", "jeanne d'arc"]
+    "aliases": [
+      "the maid of orleans",
+      "jeanne d'arc"
+    ]
+  },
+  {
+    "id": 8,
+    "slug": "napoleon-bonaparte",
+    "name": "Napoleon Bonaparte",
+    "difficulty": "Easy",
+    "clues": [
+      "I was born on the island of Corsica in 1769.",
+      "My civil code became the basis for legal systems across Europe and beyond.",
+      "I was exiled to Elba, escaped, and returned to power for about a hundred days.",
+      "I crowned myself Emperor of the French in 1804.",
+      "I was finally defeated at the Battle of Waterloo in 1815.",
+      "I am the famous French emperor who conquered much of Europe."
+    ],
+    "reveal": "Napoleon Bonaparte (1769–1821) was a Corsican-born military commander who rose through the French Revolution to become Emperor of the French. His armies dominated much of Europe, and his Napoleonic Code reshaped law far beyond France. After defeat at Waterloo he spent his final years in exile on Saint Helena.",
+    "aliases": [
+      "napoleon",
+      "napoleon i",
+      "bonaparte"
+    ]
+  },
+  {
+    "id": 9,
+    "slug": "albert-einstein",
+    "name": "Albert Einstein",
+    "difficulty": "Easy",
+    "clues": [
+      "I worked as a clerk in a Swiss patent office while developing my ideas.",
+      "In 1905 I published several papers that changed physics.",
+      "I won the Nobel Prize in Physics for explaining the photoelectric effect.",
+      "I left Germany in 1933 and settled in Princeton, New Jersey.",
+      "I developed the theories of special and general relativity.",
+      "My equation E = mc² is the most famous formula in science."
+    ],
+    "reveal": "Albert Einstein (1879–1955) was a German-born theoretical physicist whose theories of relativity transformed our understanding of space, time, and gravity. He received the 1921 Nobel Prize in Physics for his work on the photoelectric effect. His name has become a synonym for genius.",
+    "aliases": [
+      "einstein"
+    ]
+  },
+  {
+    "id": 10,
+    "slug": "leonardo-da-vinci",
+    "name": "Leonardo da Vinci",
+    "difficulty": "Easy",
+    "clues": [
+      "I filled notebooks with mirror writing, anatomical studies, and inventions.",
+      "I sketched designs for flying machines centuries before powered flight.",
+      "I spent my final years in France at the invitation of King Francis I.",
+      "I painted The Last Supper on a wall in Milan.",
+      "I was the ultimate Renaissance man: painter, engineer, and scientist.",
+      "I painted the Mona Lisa."
+    ],
+    "reveal": "Leonardo da Vinci (1452–1519) was an Italian polymath of the Renaissance whose interests spanned painting, anatomy, engineering, and natural science. His works include the Mona Lisa and The Last Supper, and his notebooks reveal inventions far ahead of their time. He remains the archetype of the universal genius.",
+    "aliases": [
+      "leonardo",
+      "da vinci"
+    ]
+  },
+  {
+    "id": 11,
+    "slug": "william-shakespeare",
+    "name": "William Shakespeare",
+    "difficulty": "Easy",
+    "clues": [
+      "I married Anne Hathaway, who was several years older than me.",
+      "I wrote 154 sonnets alongside my work for the stage.",
+      "Many of my plays were performed at the Globe Theatre in London.",
+      "I was born and buried in Stratford-upon-Avon.",
+      "I invented or popularized many words and phrases still used in English today.",
+      "I wrote Hamlet, Macbeth, and Romeo and Juliet."
+    ],
+    "reveal": "William Shakespeare (1564–1616) was an English playwright and poet, widely regarded as the greatest writer in the English language. His plays, from tragedies like Hamlet to comedies like A Midsummer Night's Dream, are performed worldwide more than four centuries later. He is often called the Bard of Avon.",
+    "aliases": [
+      "shakespeare",
+      "the bard",
+      "bard of avon"
+    ]
+  },
+  {
+    "id": 12,
+    "slug": "george-washington",
+    "name": "George Washington",
+    "difficulty": "Easy",
+    "clues": [
+      "My estate in Virginia was called Mount Vernon.",
+      "I led a surprise crossing of the icy Delaware River on Christmas night in 1776.",
+      "I commanded the Continental Army during the American Revolution.",
+      "I stepped down after two terms, setting a long-lasting precedent.",
+      "My face appears on the one-dollar bill.",
+      "I was the first president of the United States."
+    ],
+    "reveal": "George Washington (1732–1799) commanded the Continental Army to victory in the American Revolutionary War and served as the first president of the United States from 1789 to 1797. By voluntarily leaving office after two terms, he set a precedent for the peaceful transfer of power. He is often called the Father of His Country.",
+    "aliases": [
+      "washington",
+      "president washington"
+    ]
+  },
+  {
+    "id": 13,
+    "slug": "isaac-newton",
+    "name": "Isaac Newton",
+    "difficulty": "Easy",
+    "clues": [
+      "I served as Warden and later Master of the Royal Mint.",
+      "I built one of the first practical reflecting telescopes.",
+      "I fought a bitter dispute with Leibniz over who invented calculus.",
+      "My Principia, published in 1687, set out the laws of motion.",
+      "Legend says a falling apple inspired one of my greatest ideas.",
+      "I formulated the law of universal gravitation."
+    ],
+    "reveal": "Isaac Newton (1643–1727) was an English mathematician and physicist whose Principia laid the foundations of classical mechanics. He described the laws of motion and universal gravitation, developed calculus, and made major advances in optics. He is considered one of the most influential scientists of all time.",
+    "aliases": [
+      "newton",
+      "sir isaac newton"
+    ]
+  },
+  {
+    "id": 14,
+    "slug": "genghis-khan",
+    "name": "Genghis Khan",
+    "difficulty": "Normal",
+    "clues": [
+      "I was born with the name Temüjin.",
+      "I set up a relay network of riders and stations to carry messages across vast distances.",
+      "In 1206 I was proclaimed ruler of the united steppe tribes.",
+      "My horse archers swept across Central Asia and into northern China.",
+      "My descendants ruled the largest contiguous land empire in history.",
+      "I founded the Mongol Empire."
+    ],
+    "reveal": "Genghis Khan (c. 1162–1227), born Temüjin, united the nomadic tribes of the Mongolian steppe and founded the Mongol Empire. His campaigns reached from northern China to Central Asia, and under his successors the empire became the largest contiguous land empire in history. He is remembered both as a brutal conqueror and as a skilled organizer.",
+    "aliases": [
+      "chinggis khan",
+      "temujin",
+      "temüjin"
+    ]
+  },
+  {
+    "id": 15,
+    "slug": "galileo-galilei",
+    "name": "Galileo Galilei",
+    "difficulty": "Normal",
+    "clues": [
+      "I was born in Pisa in 1564.",
+      "I observed that Venus shows phases, much like the Moon.",
+      "Four of Jupiter's moons are named after me as a group.",
+      "My Dialogue Concerning the Two Chief World Systems landed me in trouble.",
+      "The Roman Inquisition tried me in 1633 and placed me under house arrest.",
+      "I championed the idea that the Earth moves around the Sun, using my telescope."
+    ],
+    "reveal": "Galileo Galilei (1564–1642) was an Italian astronomer and physicist who turned an improved telescope on the night sky, discovering Jupiter's four largest moons and the phases of Venus. His support for a Sun-centered universe led to his trial by the Inquisition. He is often called the father of modern science.",
+    "aliases": [
+      "galileo"
+    ]
+  },
+  {
+    "id": 16,
+    "slug": "nelson-mandela",
+    "name": "Nelson Mandela",
+    "difficulty": "Normal",
+    "clues": [
+      "I was often called by my clan name, Madiba.",
+      "I spent most of my imprisonment on Robben Island.",
+      "I was released in 1990 after 27 years behind bars.",
+      "I shared the Nobel Peace Prize in 1993 with F. W. de Klerk.",
+      "I became my country's first Black president in 1994.",
+      "I led South Africa's struggle against apartheid."
+    ],
+    "reveal": "Nelson Mandela (1918–2013) was a South African anti-apartheid leader who spent 27 years in prison before being released in 1990. He shared the 1993 Nobel Peace Prize and became South Africa's first Black president in 1994. His emphasis on reconciliation made him a global symbol of justice and forgiveness.",
+    "aliases": [
+      "mandela",
+      "madiba"
+    ]
+  },
+  {
+    "id": 17,
+    "slug": "florence-nightingale",
+    "name": "Florence Nightingale",
+    "difficulty": "Normal",
+    "clues": [
+      "I was named after the Italian city where I was born.",
+      "I used statistical diagrams to persuade officials that poor sanitation was killing soldiers.",
+      "I worked at a military hospital in Scutari during the Crimean War.",
+      "I founded a training school for nurses at St Thomas' Hospital in London.",
+      "Soldiers called me the Lady with the Lamp.",
+      "I am considered the founder of modern nursing."
+    ],
+    "reveal": "Florence Nightingale (1820–1910) was a British nurse and statistician who rose to fame caring for wounded soldiers during the Crimean War. She used data and innovative charts to push for sanitary reform, and in 1860 founded a nursing school in London. She is regarded as the founder of modern nursing.",
+    "aliases": [
+      "nightingale",
+      "the lady with the lamp"
+    ]
+  },
+  {
+    "id": 18,
+    "slug": "alexander-the-great",
+    "name": "Alexander the Great",
+    "difficulty": "Normal",
+    "clues": [
+      "My horse was named Bucephalus.",
+      "The philosopher Aristotle was my tutor.",
+      "Legend says I cut the Gordian knot with my sword.",
+      "I defeated the Persian king Darius III and took over his empire.",
+      "I founded many cities named after me, the most famous in Egypt.",
+      "I was the king of Macedon who conquered a vast empire before dying at 32."
+    ],
+    "reveal": "Alexander the Great (356–323 BC) became king of Macedon at 20 and, in just over a decade, conquered the Persian Empire and marched as far as India. He founded numerous cities, including Alexandria in Egypt, and spread Greek culture across a huge region. He died in Babylon at 32, undefeated in battle.",
+    "aliases": [
+      "alexander",
+      "alexander iii of macedon"
+    ]
+  },
+  {
+    "id": 19,
+    "slug": "nikola-tesla",
+    "name": "Nikola Tesla",
+    "difficulty": "Normal",
+    "clues": [
+      "I was born to Serbian parents in a village in what is now Croatia.",
+      "I briefly worked for Thomas Edison before we parted ways.",
+      "I built Wardenclyffe Tower, hoping to transmit power wirelessly.",
+      "I partnered with George Westinghouse in the War of the Currents.",
+      "The SI unit of magnetic flux density is named after me.",
+      "I pioneered alternating current (AC) electrical systems."
+    ],
+    "reveal": "Nikola Tesla (1856–1943) was a Serbian-American inventor and engineer whose work on alternating current and the induction motor shaped the modern electrical grid. He pursued ambitious ideas such as wireless power transmission, though many went unrealized. A unit of magnetism and a well-known car company bear his name.",
+    "aliases": [
+      "tesla"
+    ]
+  },
+  {
+    "id": 20,
+    "slug": "harriet-tubman",
+    "name": "Harriet Tubman",
+    "difficulty": "Normal",
+    "clues": [
+      "I escaped from slavery in Maryland in 1849.",
+      "I guided around 70 people to freedom on about 13 return trips.",
+      "Admirers called me Moses for leading my people out of bondage.",
+      "During the Civil War I served the Union as a scout and spy.",
+      "I helped lead the Combahee River Raid, which freed more than 700 people.",
+      "I was the most famous conductor of the Underground Railroad."
+    ],
+    "reveal": "Harriet Tubman (c. 1822–1913) escaped slavery and then returned repeatedly to the South to guide others to freedom via the Underground Railroad. During the Civil War she worked as a Union scout and spy and helped lead the Combahee River Raid. She later championed women's suffrage and remains an enduring symbol of courage.",
+    "aliases": [
+      "tubman",
+      "araminta ross",
+      "moses"
+    ]
+  },
+  {
+    "id": 21,
+    "slug": "hatshepsut",
+    "name": "Hatshepsut",
+    "difficulty": "Hard",
+    "clues": [
+      "I sent a celebrated trading expedition to the distant land of Punt.",
+      "After my death, my stepson tried to erase my name from monuments.",
+      "My terraced mortuary temple stands at Deir el-Bahari.",
+      "I was often depicted with a ceremonial false beard.",
+      "I ruled during Egypt's 18th Dynasty, in the 15th century BC.",
+      "I was one of the few women to rule ancient Egypt as pharaoh."
+    ],
+    "reveal": "Hatshepsut (reigned c. 1479–1458 BC) was a pharaoh of Egypt's 18th Dynasty and one of the most successful female rulers of the ancient world. Her reign was marked by prosperity, ambitious building projects, and the famous expedition to Punt. Her successor Thutmose III later had many of her images defaced.",
+    "aliases": [
+      "queen hatshepsut",
+      "pharaoh hatshepsut"
+    ]
+  },
+  {
+    "id": 22,
+    "slug": "mansa-musa",
+    "name": "Mansa Musa",
+    "difficulty": "Hard",
+    "clues": [
+      "A 1375 European map shows me holding a gold nugget.",
+      "I commissioned the Djinguereber Mosque in Timbuktu.",
+      "On my pilgrimage I gave away so much gold that its value fell in Cairo.",
+      "I made the hajj to Mecca in 1324 with an enormous caravan.",
+      "I am often called the richest person who ever lived.",
+      "I was the emperor of Mali in West Africa."
+    ],
+    "reveal": "Mansa Musa (reigned c. 1312–1337) ruled the Mali Empire at the height of its wealth and power. His lavish pilgrimage to Mecca in 1324 made Mali's gold famous across the Mediterranean world, and he turned Timbuktu into a center of learning. He is frequently described as one of the wealthiest individuals in history.",
+    "aliases": [
+      "musa i of mali",
+      "musa keita"
+    ]
+  },
+  {
+    "id": 23,
+    "slug": "ibn-battuta",
+    "name": "Ibn Battuta",
+    "difficulty": "Hard",
+    "clues": [
+      "I served as a judge in Delhi and later in the Maldives.",
+      "My account of my journeys is known simply as the Rihla.",
+      "I left home at 21 to make the pilgrimage to Mecca and kept going for decades.",
+      "I visited lands from West Africa to China.",
+      "I was born in Tangier, Morocco, in 1304.",
+      "I was a medieval Muslim explorer who traveled farther than Marco Polo."
+    ],
+    "reveal": "Ibn Battuta (1304–c. 1369) was a Moroccan scholar and explorer who spent nearly three decades traveling across Africa, the Middle East, South Asia, and China. His dictated travelogue, the Rihla, is a priceless record of the 14th-century world. He is considered one of the greatest travelers of the medieval era.",
+    "aliases": [
+      "battuta"
+    ]
+  },
+  {
+    "id": 24,
+    "slug": "hypatia",
+    "name": "Hypatia",
+    "difficulty": "Hard",
+    "clues": [
+      "My father, Theon, was a respected mathematician.",
+      "I wrote commentaries on advanced works of geometry and algebra.",
+      "I taught Neoplatonist philosophy to students from across the Mediterranean.",
+      "I was killed by a mob in 415 AD amid political and religious conflict.",
+      "I lived and worked in Alexandria, Egypt.",
+      "I am one of the earliest well-documented women mathematicians."
+    ],
+    "reveal": "Hypatia (c. 350/370–415 AD) was a mathematician, astronomer, and philosopher in Alexandria during the late Roman period. She led a renowned school of Neoplatonist thought and wrote commentaries on major mathematical works. Her violent death at the hands of a mob made her a lasting symbol of learning under threat.",
+    "aliases": [
+      "hypatia of alexandria"
+    ]
+  },
+  {
+    "id": 25,
+    "slug": "ashoka",
+    "name": "Ashoka",
+    "difficulty": "Hard",
+    "clues": [
+      "The lion capital from one of my pillars is now a national emblem.",
+      "I had my edicts carved on rocks and pillars across my realm.",
+      "A wheel associated with me appears on a modern national flag.",
+      "The bloody conquest of Kalinga filled me with remorse.",
+      "I embraced Buddhism and promoted its spread across Asia.",
+      "I was the great emperor of India's Maurya dynasty."
+    ],
+    "reveal": "Ashoka (reigned c. 268–232 BC) was an emperor of the Maurya dynasty who ruled most of the Indian subcontinent. After the devastating Kalinga war, he turned to Buddhism and governed according to principles of non-violence and moral duty, recorded in his famous edicts. His Lion Capital and wheel remain national symbols of India.",
+    "aliases": [
+      "ashoka the great",
+      "asoka"
+    ]
+  },
+  {
+    "id": 26,
+    "slug": "toussaint-louverture",
+    "name": "Toussaint Louverture",
+    "difficulty": "Hard",
+    "clues": [
+      "I died in a cold prison in the Jura Mountains of France in 1803.",
+      "I issued a constitution in 1801 that named me governor for life.",
+      "I was born into slavery and later became a skilled military commander.",
+      "I outmaneuvered Spanish and British forces in the Caribbean.",
+      "My country declared independence the year after my death.",
+      "I led the revolution in the French colony of Saint-Domingue."
+    ],
+    "reveal": "Toussaint Louverture (1743–1803) was a formerly enslaved man who became the foremost leader of the Haitian Revolution. He defeated rival colonial forces and governed Saint-Domingue before being captured by Napoleon's troops and imprisoned in France. Haiti declared independence in 1804, becoming the first nation founded after a successful slave revolt.",
+    "aliases": [
+      "toussaint",
+      "toussaint l'ouverture"
+    ]
+  },
+  {
+    "id": 27,
+    "slug": "rosalind-franklin",
+    "name": "Rosalind Franklin",
+    "difficulty": "Hard",
+    "clues": [
+      "I later did pioneering work on the structure of viruses at Birkbeck College.",
+      "I was an expert in X-ray crystallography.",
+      "I worked at King's College London in the early 1950s.",
+      "An image from my lab known as Photo 51 proved crucial to a famous discovery.",
+      "I died at 37, before the Nobel Prize was awarded for the work I contributed to.",
+      "My research was key to uncovering the double-helix structure of DNA."
+    ],
+    "reveal": "Rosalind Franklin (1920–1958) was an English chemist whose X-ray diffraction images of DNA, including the famous Photo 51, were essential to determining its double-helix structure. She also made major contributions to understanding coal and viruses. Her role was long underappreciated, and she is now celebrated as a key figure in molecular biology.",
+    "aliases": [
+      "franklin"
+    ]
+  },
+  {
+    "id": 28,
+    "slug": "zheng-he",
+    "name": "Zheng He",
+    "difficulty": "Hard",
+    "clues": [
+      "I was born into a Muslim family in Yunnan.",
+      "I served as a palace eunuch before rising to command fleets.",
+      "My expeditions sailed under the patronage of the Yongle Emperor.",
+      "My enormous treasure ships reached the coast of East Africa.",
+      "I led seven great voyages between 1405 and 1433.",
+      "I was the famous admiral of Ming dynasty China."
+    ],
+    "reveal": "Zheng He (1371–c. 1433) was a Chinese admiral and diplomat who commanded seven major maritime expeditions for the Ming dynasty. His treasure fleets visited Southeast Asia, India, Arabia, and East Africa, extending China's influence across the Indian Ocean. After his voyages, the Ming court turned away from such long-distance expeditions.",
+    "aliases": [
+      "cheng ho",
+      "admiral zheng he"
+    ]
+  },
+  {
+    "id": 29,
+    "slug": "sejong-the-great",
+    "name": "Sejong the Great",
+    "difficulty": "Hard",
+    "clues": [
+      "I gathered scholars in an institute called the Hall of Worthies.",
+      "My reign saw the invention of a standardized rain gauge.",
+      "My portrait appears on the 10,000-won banknote.",
+      "I ruled during the Joseon dynasty in the 15th century.",
+      "I promulgated a new alphabet in 1446 so ordinary people could read and write.",
+      "I was the Korean king who created Hangul."
+    ],
+    "reveal": "Sejong the Great (1397–1450) was the fourth king of Korea's Joseon dynasty. He oversaw the creation of Hangul, the Korean alphabet, and sponsored advances in science, agriculture, and music. He is widely regarded as one of the greatest rulers in Korean history.",
+    "aliases": [
+      "sejong",
+      "king sejong"
+    ]
+  },
+  {
+    "id": 30,
+    "slug": "emmeline-pankhurst",
+    "name": "Emmeline Pankhurst",
+    "difficulty": "Hard",
+    "clues": [
+      "I died in 1928, just weeks before women won equal voting rights in my country.",
+      "A 1913 law nicknamed the Cat and Mouse Act targeted hunger strikers like me.",
+      "My organization's motto was 'Deeds, not words.'",
+      "I founded the Women's Social and Political Union in Manchester in 1903.",
+      "My daughters Christabel and Sylvia were also prominent activists.",
+      "I led the British suffragette movement."
+    ],
+    "reveal": "Emmeline Pankhurst (1858–1928) was a British political activist who founded the Women's Social and Political Union in 1903. Her militant campaign for women's suffrage involved protests, arrests, and hunger strikes. She died shortly before British women gained the vote on equal terms with men.",
+    "aliases": [
+      "pankhurst",
+      "mrs pankhurst"
+    ]
+  },
+  {
+    "id": 31,
+    "slug": "winston-churchill",
+    "name": "Winston Churchill",
+    "difficulty": "Easy",
+    "clues": [
+      "As a young war correspondent I was captured in the Boer War and escaped.",
+      "As First Lord of the Admiralty I was blamed for the Gallipoli disaster.",
+      "I won the Nobel Prize in Literature in 1953.",
+      "In a 1946 speech in Missouri I warned of an 'iron curtain' descending across Europe.",
+      "I was famous for my cigars and my V-for-victory sign.",
+      "I was Britain's prime minister through most of the Second World War."
+    ],
+    "reveal": "Winston Churchill (1874–1965) was a British statesman, soldier, and writer who served as prime minister from 1940 to 1945 and again from 1951 to 1955. His leadership and speeches rallied Britain when it stood almost alone against Nazi Germany. He also won the Nobel Prize in Literature for his historical writing.",
+    "aliases": [
+      "churchill",
+      "sir winston churchill",
+      "winston spencer churchill"
+    ]
+  },
+  {
+    "id": 32,
+    "slug": "joseph-stalin",
+    "name": "Joseph Stalin",
+    "difficulty": "Easy",
+    "clues": [
+      "I was born Ioseb Jughashvili in Gori, Georgia.",
+      "I became General Secretary of the Communist Party in 1922.",
+      "My Five-Year Plans forced rapid industrialization and the collectivization of farms.",
+      "A city on the Volga bore my name during one of history's bloodiest battles.",
+      "I carried out the Great Purge and sent millions to the Gulag.",
+      "I was the Soviet dictator who led the USSR through the Second World War."
+    ],
+    "reveal": "Joseph Stalin (1878–1953) ruled the Soviet Union from the mid-1920s until his death. He transformed the country into an industrial and military power through brutal means, including forced collectivization, famine, and mass purges. He led the USSR to victory over Nazi Germany and became a dominant figure of the early Cold War.",
+    "aliases": [
+      "stalin",
+      "josef stalin",
+      "ioseb jughashvili"
+    ]
+  },
+  {
+    "id": 33,
+    "slug": "franklin-d-roosevelt",
+    "name": "Franklin D. Roosevelt",
+    "difficulty": "Easy",
+    "clues": [
+      "I served as Assistant Secretary of the Navy during the First World War.",
+      "I was paralyzed from the waist down by illness in 1921.",
+      "I spoke to the nation through radio broadcasts known as fireside chats.",
+      "My New Deal programs aimed to pull America out of the Great Depression.",
+      "I am the only U.S. president elected four times.",
+      "I led the United States into the Second World War after Pearl Harbor."
+    ],
+    "reveal": "Franklin D. Roosevelt (1882–1945) was the 32nd president of the United States, serving from 1933 until his death. His New Deal reshaped the federal government's role during the Great Depression, and he led the country through most of the Second World War. He remains the only president elected to four terms.",
+    "aliases": [
+      "fdr",
+      "roosevelt",
+      "franklin roosevelt",
+      "franklin delano roosevelt"
+    ]
+  },
+  {
+    "id": 34,
+    "slug": "john-f-kennedy",
+    "name": "John F. Kennedy",
+    "difficulty": "Easy",
+    "clues": [
+      "My torpedo boat, PT-109, was rammed and sunk in the Pacific in 1943.",
+      "I won a Pulitzer Prize for a book about political courage.",
+      "The Bay of Pigs invasion failed early in my presidency.",
+      "I faced down the Soviet Union during the Cuban Missile Crisis in 1962.",
+      "I told a crowd in West Berlin that I was a Berliner.",
+      "I was the U.S. president assassinated in Dallas in 1963."
+    ],
+    "reveal": "John F. Kennedy (1917–1963) was the 35th president of the United States and, at 43, the youngest person ever elected to the office. His presidency included the Bay of Pigs, the Cuban Missile Crisis, and the launch of the race to the Moon. He was assassinated in Dallas on November 22, 1963.",
+    "aliases": [
+      "jfk",
+      "kennedy",
+      "john kennedy"
+    ]
+  },
+  {
+    "id": 35,
+    "slug": "vladimir-lenin",
+    "name": "Vladimir Lenin",
+    "difficulty": "Easy",
+    "clues": [
+      "My older brother was executed for plotting to kill Tsar Alexander III.",
+      "I was born Vladimir Ulyanov in Simbirsk.",
+      "In 1917 Germany helped me return from Swiss exile in a sealed train.",
+      "I introduced the New Economic Policy to rescue a shattered economy.",
+      "I led the Bolsheviks to power in the October Revolution.",
+      "My embalmed body still lies in a mausoleum on Red Square."
+    ],
+    "reveal": "Vladimir Lenin (1870–1924) was a Russian revolutionary who led the Bolsheviks to power in the October Revolution of 1917. He founded the Soviet state and guided it through civil war before his health collapsed. His body has been displayed in a mausoleum in Moscow since his death.",
+    "aliases": [
+      "lenin",
+      "vladimir ulyanov",
+      "vladimir ilyich lenin"
+    ]
+  },
+  {
+    "id": 36,
+    "slug": "queen-victoria",
+    "name": "Queen Victoria",
+    "difficulty": "Easy",
+    "clues": [
+      "I came to the throne at just 18 in 1837.",
+      "My nine children married into royal families across the continent.",
+      "I took the title Empress of India in 1876.",
+      "I wore black in mourning for decades after my husband Albert died.",
+      "An entire era of British history is named after me.",
+      "I reigned over Britain for 63 years during the height of its empire."
+    ],
+    "reveal": "Queen Victoria (1819–1901) reigned over the United Kingdom from 1837 to 1901, a period of industrial, cultural, and imperial expansion that bears her name. Her children and grandchildren married into many European royal houses, earning her the nickname 'grandmother of Europe.' She was later the longest-reigning British monarch until Elizabeth II.",
+    "aliases": [
+      "victoria",
+      "alexandrina victoria"
+    ]
+  },
+  {
+    "id": 37,
+    "slug": "mikhail-gorbachev",
+    "name": "Mikhail Gorbachev",
+    "difficulty": "Easy",
+    "clues": [
+      "I was born to a peasant family in the Stavropol region.",
+      "Hardliners held me under house arrest in Crimea during a coup attempt in 1991.",
+      "I signed the INF Treaty with Ronald Reagan in 1987.",
+      "I won the Nobel Peace Prize in 1990.",
+      "My reforms were known as glasnost and perestroika.",
+      "I was the last leader of the Soviet Union."
+    ],
+    "reveal": "Mikhail Gorbachev (1931–2022) was the last leader of the Soviet Union, serving from 1985 to 1991. His policies of openness and restructuring, along with arms-control deals with the United States, helped end the Cold War. He resigned on December 25, 1991, as the USSR dissolved.",
+    "aliases": [
+      "gorbachev",
+      "gorby"
+    ]
+  },
+  {
+    "id": 38,
+    "slug": "franz-ferdinand",
+    "name": "Franz Ferdinand",
+    "difficulty": "Normal",
+    "clues": [
+      "I was an obsessive hunter who recorded hundreds of thousands of kills.",
+      "My children were barred from the throne because my wife was not of equal royal rank.",
+      "I became heir after my cousin Rudolf's death at Mayerling and my father's death.",
+      "In 1913 I was made Inspector General of the empire's armed forces.",
+      "My driver took a wrong turn near the Latin Bridge in Sarajevo.",
+      "My assassination in June 1914 set off the First World War."
+    ],
+    "reveal": "Archduke Franz Ferdinand (1863–1914) was heir to the throne of Austria-Hungary. On June 28, 1914, he and his wife Sophie were shot dead in Sarajevo by Gavrilo Princip, a Bosnian Serb nationalist. The assassination triggered the July Crisis, which led to the outbreak of the First World War.",
+    "aliases": [
+      "archduke franz ferdinand",
+      "franz ferdinand of austria"
+    ]
+  },
+  {
+    "id": 39,
+    "slug": "franz-joseph-i",
+    "name": "Franz Joseph I",
+    "difficulty": "Normal",
+    "clues": [
+      "My brother Maximilian was executed by firing squad in Mexico.",
+      "My wife Elisabeth was stabbed to death by an anarchist in Geneva.",
+      "I lost wars to France and Sardinia in 1859 and to Prussia in 1866.",
+      "The Compromise of 1867 made me ruler of a dual monarchy.",
+      "I came to the throne in 1848 and reigned for 68 years.",
+      "I was the elderly Habsburg emperor who declared war on Serbia in 1914."
+    ],
+    "reveal": "Franz Joseph I (1830–1916) was Emperor of Austria and King of Hungary from 1848 until his death in the middle of the First World War. His long reign was marked by military defeats, the creation of Austria-Hungary in 1867, and personal tragedies including the deaths of his brother, son, and wife. He died two years before the empire collapsed.",
+    "aliases": [
+      "franz josef",
+      "franz joseph",
+      "emperor franz joseph",
+      "francis joseph"
+    ]
+  },
+  {
+    "id": 40,
+    "slug": "gavrilo-princip",
+    "name": "Gavrilo Princip",
+    "difficulty": "Normal",
+    "clues": [
+      "I was born to a poor Serb family in the village of Obljaj in western Bosnia.",
+      "I belonged to a revolutionary movement called Young Bosnia.",
+      "Weapons for my plot came through officers linked to the Black Hand.",
+      "I escaped the death penalty because I was not yet 20.",
+      "I died of tuberculosis in prison at Theresienstadt in 1918.",
+      "I fired the shots in Sarajevo that killed the Austrian heir and his wife."
+    ],
+    "reveal": "Gavrilo Princip (1894–1918) was a Bosnian Serb nationalist who assassinated Archduke Franz Ferdinand and his wife Sophie in Sarajevo on June 28, 1914. Too young to be executed, he was sentenced to 20 years in prison. He died of tuberculosis before the war he had helped start was over.",
+    "aliases": [
+      "princip"
+    ]
+  },
+  {
+    "id": 41,
+    "slug": "duke-of-wellington",
+    "name": "Duke of Wellington",
+    "difficulty": "Normal",
+    "clues": [
+      "I won my early reputation at the Battle of Assaye in India.",
+      "While prime minister, I fought a duel with the Earl of Winchilsea.",
+      "I drove the French out of Spain and Portugal in the Peninsular War.",
+      "A style of waterproof boot is named after me.",
+      "I was nicknamed the Iron Duke.",
+      "I defeated Napoleon at Waterloo in 1815."
+    ],
+    "reveal": "Arthur Wellesley, 1st Duke of Wellington (1769–1852), was a British general and statesman. He won fame in India and the Peninsular War before defeating Napoleon at Waterloo alongside the Prussians. He later served twice as prime minister.",
+    "aliases": [
+      "wellington",
+      "arthur wellesley",
+      "the iron duke"
+    ]
+  },
+  {
+    "id": 42,
+    "slug": "otto-von-bismarck",
+    "name": "Otto von Bismarck",
+    "difficulty": "Normal",
+    "clues": [
+      "I hosted the Congress of Berlin in 1878 as an 'honest broker.'",
+      "I introduced some of the world's first state health and pension insurance schemes.",
+      "I said the great questions of the day would be decided by 'blood and iron.'",
+      "I won wars against Denmark, Austria, and France in seven years.",
+      "Wilhelm II forced me to resign in 1890.",
+      "I was the Iron Chancellor who unified Germany."
+    ],
+    "reveal": "Otto von Bismarck (1815–1898) was the Prussian statesman who engineered the unification of Germany through three short wars. He served as the first Chancellor of the German Empire from 1871 to 1890, building a complex system of alliances to keep the peace in Europe. He was dismissed by the young Kaiser Wilhelm II.",
+    "aliases": [
+      "bismarck",
+      "the iron chancellor"
+    ]
+  },
+  {
+    "id": 43,
+    "slug": "horatio-nelson",
+    "name": "Horatio Nelson",
+    "difficulty": "Normal",
+    "clues": [
+      "I lost my right arm in a failed attack on Santa Cruz de Tenerife.",
+      "My affair with Emma Hamilton scandalized British society.",
+      "At Copenhagen I supposedly held a telescope to my blind eye to ignore an order.",
+      "I destroyed a French fleet at the Battle of the Nile in 1798.",
+      "My column stands in the middle of a famous London square.",
+      "I was the British admiral killed at the moment of victory at Trafalgar."
+    ],
+    "reveal": "Horatio Nelson (1758–1805) was a British admiral famed for his daring tactics and leadership. He won major victories at the Nile and Copenhagen before his decisive triumph over the French and Spanish fleets at Trafalgar in 1805, where he was fatally wounded. Nelson's Column in Trafalgar Square commemorates him.",
+    "aliases": [
+      "nelson",
+      "lord nelson",
+      "admiral nelson"
+    ]
+  },
+  {
+    "id": 44,
+    "slug": "simon-bolivar",
+    "name": "Simón Bolívar",
+    "difficulty": "Normal",
+    "clues": [
+      "I wrote a famous letter in 1815 while in exile in Jamaica.",
+      "I led my army across the Andes to win the Battle of Boyacá in 1819.",
+      "I was president of a short-lived republic called Gran Colombia.",
+      "I was born in Caracas to a wealthy family.",
+      "A South American country is named after me.",
+      "I am remembered across South America as El Libertador."
+    ],
+    "reveal": "Simón Bolívar (1783–1830) was a Venezuelan military and political leader who led the independence struggle against Spain across much of South America. He helped liberate Venezuela, Colombia, Ecuador, Peru, and Bolivia, which was named after him. His dream of a united Gran Colombia collapsed shortly before his death.",
+    "aliases": [
+      "bolivar",
+      "simon bolivar",
+      "el libertador"
+    ]
+  },
+  {
+    "id": 45,
+    "slug": "giuseppe-garibaldi",
+    "name": "Giuseppe Garibaldi",
+    "difficulty": "Normal",
+    "clues": [
+      "I was born in Nice, which later became part of France.",
+      "I fought for years in South America, including in Uruguay's civil war.",
+      "My followers wore red shirts.",
+      "My Expedition of the Thousand conquered Sicily and Naples in 1860.",
+      "I was called the Hero of the Two Worlds.",
+      "I was the famous general of Italian unification."
+    ],
+    "reveal": "Giuseppe Garibaldi (1807–1882) was an Italian general and revolutionary who became the most popular hero of Italian unification. His volunteer Redshirts conquered the Kingdom of the Two Sicilies in 1860, which he handed to King Victor Emmanuel II. His campaigns in South America and Europe earned him the title Hero of the Two Worlds.",
+    "aliases": [
+      "garibaldi"
+    ]
+  },
+  {
+    "id": 46,
+    "slug": "ulysses-s-grant",
+    "name": "Ulysses S. Grant",
+    "difficulty": "Normal",
+    "clues": [
+      "I was born Hiram Ulysses Grant in Ohio.",
+      "Mark Twain published my memoirs as I was dying of throat cancer.",
+      "My demand for 'unconditional surrender' at Fort Donelson made me famous.",
+      "I captured Vicksburg in 1863, splitting the Confederacy in two.",
+      "Robert E. Lee surrendered to me at Appomattox.",
+      "I commanded the Union armies and later became the 18th U.S. president."
+    ],
+    "reveal": "Ulysses S. Grant (1822–1885) was the Union general who won key victories in the West and then defeated Robert E. Lee to end the American Civil War. He served two terms as the 18th president of the United States, overseeing Reconstruction. His memoirs are considered among the finest military autobiographies.",
+    "aliases": [
+      "grant",
+      "ulysses grant",
+      "general grant"
+    ]
+  },
+  {
+    "id": 47,
+    "slug": "wilhelm-ii",
+    "name": "Wilhelm II",
+    "difficulty": "Normal",
+    "clues": [
+      "My left arm was weakened by an injury at birth.",
+      "A newspaper interview I gave in 1908 caused a diplomatic scandal.",
+      "I dismissed Bismarck in 1890 and charted a 'new course.'",
+      "I backed a naval arms race against my grandmother's country.",
+      "I abdicated in 1918 and lived out my life in exile in the Netherlands.",
+      "I was the last German Kaiser."
+    ],
+    "reveal": "Wilhelm II (1859–1941) was the last German Emperor and King of Prussia, reigning from 1888 to 1918. A grandson of Queen Victoria, he pursued an aggressive foreign policy and naval buildup that helped push Europe toward the First World War. He abdicated at the war's end and died in exile in the Netherlands.",
+    "aliases": [
+      "kaiser wilhelm",
+      "kaiser wilhelm ii",
+      "wilhelm"
+    ]
+  },
+  {
+    "id": 48,
+    "slug": "nicholas-ii",
+    "name": "Nicholas II",
+    "difficulty": "Normal",
+    "clues": [
+      "While touring Japan as heir, I was attacked by a sword-wielding policeman.",
+      "A stampede at my coronation festivities killed over a thousand people.",
+      "I lost a war against Japan in 1905.",
+      "I took personal command of my army in 1915, leaving my wife and Rasputin influential at home.",
+      "I was executed with my family in Yekaterinburg in 1918.",
+      "I was the last Tsar of Russia."
+    ],
+    "reveal": "Nicholas II (1868–1918) was the last Emperor of Russia, reigning from 1894 to 1917. Defeat by Japan, the 1905 Revolution, and the strains of the First World War undermined his rule, and he abdicated in 1917. He and his family were executed by the Bolsheviks the following year.",
+    "aliases": [
+      "tsar nicholas",
+      "tsar nicholas ii",
+      "nicholas romanov",
+      "czar nicholas ii"
+    ]
+  },
+  {
+    "id": 49,
+    "slug": "charles-de-gaulle",
+    "name": "Charles de Gaulle",
+    "difficulty": "Normal",
+    "clues": [
+      "I was wounded and captured at Verdun in 1916.",
+      "Between the wars I argued for mechanized armored warfare.",
+      "I took France out of NATO's integrated military command in 1966.",
+      "Paris's largest airport is named after me.",
+      "I founded the Fifth Republic and served as its first president.",
+      "From London in June 1940, I called on the French to keep fighting."
+    ],
+    "reveal": "Charles de Gaulle (1890–1970) was a French army officer and statesman who led the Free French Forces during the Second World War. He returned to power in 1958, founded the Fifth Republic, and served as president until 1969. He pursued an independent foreign policy that kept France at arm's length from both superpowers.",
+    "aliases": [
+      "de gaulle",
+      "general de gaulle"
+    ]
+  },
+  {
+    "id": 50,
+    "slug": "georgy-zhukov",
+    "name": "Georgy Zhukov",
+    "difficulty": "Normal",
+    "clues": [
+      "I defeated the Japanese at Khalkhin Gol in 1939.",
+      "I was named Hero of the Soviet Union four times.",
+      "Khrushchev removed me as defense minister in 1957.",
+      "I helped plan the encirclement at Stalingrad.",
+      "I rode a white horse at the 1945 Victory Parade in Red Square.",
+      "I was the Soviet marshal who captured Berlin."
+    ],
+    "reveal": "Georgy Zhukov (1896–1974) was the most celebrated Soviet commander of the Second World War. He played central roles in the defense of Moscow, the victory at Stalingrad, and the capture of Berlin, and accepted Germany's surrender. His popularity made both Stalin and Khrushchev wary of him.",
+    "aliases": [
+      "zhukov",
+      "marshal zhukov"
+    ]
+  },
+  {
+    "id": 51,
+    "slug": "ho-chi-minh",
+    "name": "Ho Chi Minh",
+    "difficulty": "Normal",
+    "clues": [
+      "I worked as a kitchen hand and ship's cook while traveling the world.",
+      "In 1919 I petitioned the Versailles peace conference under the name Nguyen Ai Quoc.",
+      "I was a founding member of the French Communist Party.",
+      "I founded the Viet Minh in 1941.",
+      "I declared my country's independence in Hanoi in September 1945.",
+      "A major city in southern Vietnam was renamed after me."
+    ],
+    "reveal": "Ho Chi Minh (1890–1969) was a Vietnamese revolutionary who led the independence struggle against France and founded the Democratic Republic of Vietnam. He served as president of North Vietnam during much of the Vietnam War but died before reunification. Saigon was renamed Ho Chi Minh City in his honor.",
+    "aliases": [
+      "uncle ho",
+      "nguyen ai quoc"
+    ]
+  },
+  {
+    "id": 52,
+    "slug": "mustafa-kemal-ataturk",
+    "name": "Mustafa Kemal Atatürk",
+    "difficulty": "Normal",
+    "clues": [
+      "I was born in Salonica, in today's Greece.",
+      "I made my name defending Gallipoli against Allied landings in 1915.",
+      "I moved my country's capital to Ankara.",
+      "I replaced the Arabic script with a Latin alphabet in 1928.",
+      "A 1934 law gave me a surname meaning 'Father of the Turks.'",
+      "I founded the Republic of Turkey and was its first president."
+    ],
+    "reveal": "Mustafa Kemal Atatürk (1881–1938) was an Ottoman officer who led the Turkish War of Independence and founded the Republic of Turkey in 1923. As its first president, he carried out sweeping secular and modernizing reforms, including abolishing the caliphate and adopting the Latin alphabet. He remains Turkey's national founding figure.",
+    "aliases": [
+      "ataturk",
+      "mustafa kemal",
+      "kemal ataturk"
+    ]
+  },
+  {
+    "id": 53,
+    "slug": "fidel-castro",
+    "name": "Fidel Castro",
+    "difficulty": "Normal",
+    "clues": [
+      "I led a failed attack on the Moncada Barracks in 1953.",
+      "I sailed from Mexico to my homeland aboard a yacht called Granma.",
+      "I waged a guerrilla war from the Sierra Maestra mountains.",
+      "I survived numerous CIA plots to kill me.",
+      "I took power in 1959 and handed it to my brother Raúl decades later.",
+      "I was the bearded communist leader of Cuba."
+    ],
+    "reveal": "Fidel Castro (1926–2016) was a Cuban revolutionary who overthrew the Batista regime in 1959 and ruled Cuba for nearly five decades. He aligned Cuba with the Soviet Union, survived the Bay of Pigs invasion, and was at the center of the Cuban Missile Crisis. He transferred power to his brother Raúl in 2008.",
+    "aliases": [
+      "castro",
+      "fidel"
+    ]
+  },
+  {
+    "id": 54,
+    "slug": "jigme-wangchuck",
+    "name": "Jigme Wangchuck",
+    "difficulty": "Hard",
+    "clues": [
+      "I was born in 1905 at Wangdue Choling Palace.",
+      "I ruled from palaces in the Bumthang valley rather than the modern capital.",
+      "My son Jigme Dorji succeeded me in 1952.",
+      "I kept my kingdom isolated and neutral through the Second World War.",
+      "In 1949 I signed a treaty of friendship with newly independent India.",
+      "I was the second Dragon King of Bhutan, succeeding my father Ugyen Wangchuck."
+    ],
+    "reveal": "Jigme Wangchuck (1905–1952) was the second Druk Gyalpo, or Dragon King, of Bhutan, reigning from 1926 until his death. He consolidated the young monarchy founded by his father and kept the Himalayan kingdom largely closed to the outside world. In 1949 he signed the Treaty of Friendship that set the terms of Bhutan's relationship with India.",
+    "aliases": [
+      "jigme wangchuk",
+      "king jigme wangchuck",
+      "druk gyalpo jigme wangchuck"
+    ]
+  },
+  {
+    "id": 55,
+    "slug": "klemens-von-metternich",
+    "name": "Klemens von Metternich",
+    "difficulty": "Hard",
+    "clues": [
+      "I was born in Koblenz in the Rhineland.",
+      "I arranged the marriage between Napoleon and an Austrian archduchess.",
+      "My Carlsbad Decrees cracked down on liberal students and the press.",
+      "The revolutions of 1848 forced me to flee Vienna for England.",
+      "My conservative order gave its name to an age of European politics.",
+      "I was the Austrian statesman who presided over the Congress of Vienna."
+    ],
+    "reveal": "Klemens von Metternich (1773–1859) was Austria's foreign minister and later chancellor, and the leading architect of the post-Napoleonic order. He dominated the Congress of Vienna and spent decades suppressing liberal and nationalist movements. The revolutions of 1848 finally drove him from power.",
+    "aliases": [
+      "metternich",
+      "prince metternich"
+    ]
+  },
+  {
+    "id": 56,
+    "slug": "mikhail-kutuzov",
+    "name": "Mikhail Kutuzov",
+    "difficulty": "Hard",
+    "clues": [
+      "I survived two bullet wounds to the head fighting the Ottomans.",
+      "I commanded the allied army that lost at Austerlitz.",
+      "Tolstoy portrayed me in War and Peace.",
+      "I chose to abandon Moscow rather than risk my army.",
+      "I fought Napoleon at Borodino in 1812.",
+      "I was the battle-scarred Russian field marshal who drove the Grande Armée out of Russia."
+    ],
+    "reveal": "Mikhail Kutuzov (1745–1813) was a Russian field marshal who commanded against Napoleon during the 1812 invasion. After the bloody Battle of Borodino he abandoned Moscow, then harried the retreating French army out of Russia. He died the following year during the campaign in Germany.",
+    "aliases": [
+      "kutuzov",
+      "field marshal kutuzov"
+    ]
+  },
+  {
+    "id": 57,
+    "slug": "gebhard-von-blucher",
+    "name": "Gebhard von Blücher",
+    "difficulty": "Hard",
+    "clues": [
+      "I began my career in the Swedish army before being captured by Prussian hussars.",
+      "Frederick the Great dismissed me for insubordination.",
+      "My troops called me Marshal Forwards.",
+      "I helped defeat Napoleon at the Battle of the Nations at Leipzig.",
+      "At Ligny I was trapped under my fallen horse.",
+      "I was the elderly Prussian field marshal whose arrival saved Wellington at Waterloo."
+    ],
+    "reveal": "Gebhard Leberecht von Blücher (1742–1819) was a Prussian field marshal famous for his aggression and energy against Napoleon. He fought at Leipzig in 1813 and, despite being battered at Ligny, marched to join Wellington at Waterloo in 1815. His arrival helped decide the battle.",
+    "aliases": [
+      "blucher",
+      "blücher",
+      "marshal forwards"
+    ]
+  },
+  {
+    "id": 58,
+    "slug": "talleyrand",
+    "name": "Charles-Maurice de Talleyrand",
+    "difficulty": "Hard",
+    "clues": [
+      "I walked with a limp from a foot deformity.",
+      "As a bishop, I proposed seizing the Church's property during the Revolution.",
+      "I spent two years in exile in the United States in the 1790s.",
+      "American envoys were asked for bribes by my agents in the XYZ Affair.",
+      "I served the Revolution, Napoleon, and the restored Bourbons in turn.",
+      "I represented defeated France with great skill at the Congress of Vienna."
+    ],
+    "reveal": "Charles-Maurice de Talleyrand-Périgord (1754–1838) was a French diplomat who held high office under the Revolution, Napoleon, the Bourbon Restoration, and the July Monarchy. A former bishop, he became a byword for political survival and cynical skill. At the Congress of Vienna he won surprisingly favorable terms for defeated France.",
+    "aliases": [
+      "talleyrand",
+      "talleyrand-perigord",
+      "charles maurice de talleyrand"
+    ]
+  },
+  {
+    "id": 59,
+    "slug": "michel-ney",
+    "name": "Michel Ney",
+    "difficulty": "Hard",
+    "clues": [
+      "I was the son of a barrel-maker from Saarlouis.",
+      "I was made Prince of the Moskva.",
+      "I commanded the rearguard on the retreat from Moscow.",
+      "I promised to bring Napoleon back in an iron cage, then joined him instead.",
+      "I led massed cavalry charges against British squares at Waterloo.",
+      "Napoleon called me 'the bravest of the brave,' and I gave the order at my own execution."
+    ],
+    "reveal": "Michel Ney (1769–1815) was one of Napoleon's marshals, famed for his courage in battle. He distinguished himself during the retreat from Russia and fought at Waterloo after rejoining Napoleon during the Hundred Days. The restored Bourbon monarchy had him executed by firing squad for treason.",
+    "aliases": [
+      "ney",
+      "marshal ney"
+    ]
+  },
+  {
+    "id": 60,
+    "slug": "lajos-kossuth",
+    "name": "Lajos Kossuth",
+    "difficulty": "Hard",
+    "clues": [
+      "I was jailed for circulating unauthorized reports of parliamentary debates.",
+      "A style of feathered hat became fashionable in America after my visit.",
+      "Congress honored me during my celebrated tour of America in 1851–52.",
+      "Russian troops helped crush the government I led.",
+      "I was named Regent-President of my country in 1849.",
+      "I led the Hungarian Revolution of 1848."
+    ],
+    "reveal": "Lajos Kossuth (1802–1894) was a Hungarian lawyer, journalist, and politician who led the 1848–49 revolution against Habsburg rule. After Austrian and Russian forces crushed the revolution, he spent the rest of his life in exile. He was celebrated across Europe and the United States as a champion of liberty.",
+    "aliases": [
+      "kossuth"
+    ]
+  },
+  {
+    "id": 61,
+    "slug": "jozef-pilsudski",
+    "name": "Józef Piłsudski",
+    "difficulty": "Hard",
+    "clues": [
+      "I was exiled to Siberia over a plot linked to Lenin's older brother.",
+      "I took part in a train robbery at Bezdany in 1908 to fund the revolution.",
+      "I led Polish Legions in the First World War.",
+      "I seized power in a coup in May 1926.",
+      "I defeated the Red Army in the 'Miracle on the Vistula.'",
+      "I was the marshal who led Poland's rebirth as an independent state in 1918."
+    ],
+    "reveal": "Józef Piłsudski (1867–1935) was a Polish revolutionary and statesman who became Chief of State when Poland regained independence in 1918. He led Poland to victory in the Polish–Soviet War, including the Battle of Warsaw in 1920. After a coup in 1926 he remained the country's dominant figure until his death.",
+    "aliases": [
+      "pilsudski",
+      "jozef pilsudski",
+      "marshal pilsudski"
+    ]
+  },
+  {
+    "id": 62,
+    "slug": "carl-gustaf-mannerheim",
+    "name": "Carl Gustaf Mannerheim",
+    "difficulty": "Hard",
+    "clues": [
+      "I marched in Tsar Nicholas II's coronation procession as an officer of the Chevalier Guard.",
+      "I rode across Central Asia to China on a secret intelligence mission.",
+      "In 1942 the German dictator flew to Finland to mark my 75th birthday.",
+      "I led the Whites to victory in my country's civil war in 1918.",
+      "A defensive line on the Karelian Isthmus was named after me.",
+      "I commanded Finland's forces in the Winter War and later became its president."
+    ],
+    "reveal": "Carl Gustaf Emil Mannerheim (1867–1951) served for three decades in the Imperial Russian Army before returning to Finland. He led the Whites in the 1918 Finnish Civil War and commanded Finland's forces in the Winter War and Continuation War against the Soviet Union. He served as president from 1944 to 1946.",
+    "aliases": [
+      "mannerheim",
+      "marshal mannerheim"
+    ]
+  },
+  {
+    "id": 63,
+    "slug": "vo-nguyen-giap",
+    "name": "Võ Nguyên Giáp",
+    "difficulty": "Hard",
+    "clues": [
+      "I worked as a history teacher in Hanoi before taking up arms.",
+      "My wife died in a French prison.",
+      "I had no formal military training but built a peasant army.",
+      "I lived to the age of 102.",
+      "I commanded North Vietnam's army through the war against the United States.",
+      "I defeated the French at Dien Bien Phu in 1954."
+    ],
+    "reveal": "Võ Nguyên Giáp (1911–2013) was the leading Vietnamese military commander of the wars against France and the United States. His victory at Dien Bien Phu in 1954 ended French colonial rule in Indochina. He remained a revered national figure until his death at 102.",
+    "aliases": [
+      "giap",
+      "vo nguyen giap",
+      "general giap"
+    ]
+  },
+  {
+    "id": 64,
+    "slug": "alexander-kerensky",
+    "name": "Alexander Kerensky",
+    "difficulty": "Hard",
+    "clues": [
+      "My father was headmaster at the school attended by Lenin.",
+      "I made my name as a lawyer defending political prisoners.",
+      "An offensive I launched as war minister in 1917 ended in disaster.",
+      "My clash with General Kornilov weakened my government.",
+      "I died in New York in 1970 after decades in exile.",
+      "I led Russia's Provisional Government until the Bolsheviks overthrew it."
+    ],
+    "reveal": "Alexander Kerensky (1881–1970) was a Russian lawyer and socialist politician who headed the Provisional Government in 1917. His decision to keep fighting the First World War and the Kornilov affair undermined his position. The Bolsheviks overthrew him in the October Revolution, and he spent the rest of his life in exile.",
+    "aliases": [
+      "kerensky",
+      "alexander kerenski"
+    ]
+  },
+  {
+    "id": 65,
+    "slug": "imre-nagy",
+    "name": "Imre Nagy",
+    "difficulty": "Hard",
+    "clues": [
+      "I was captured as an Austro-Hungarian soldier and held as a prisoner of war in Russia.",
+      "My first term as prime minister brought a short-lived 'New Course.'",
+      "I took refuge in the Yugoslav embassy before being seized.",
+      "I was secretly tried and executed in 1958.",
+      "My reburial in 1989 drew vast crowds and helped topple communism.",
+      "I was Hungary's prime minister during the 1956 revolution."
+    ],
+    "reveal": "Imre Nagy (1896–1958) was a Hungarian communist politician who became prime minister during the 1956 revolution and announced Hungary's withdrawal from the Warsaw Pact. Soviet forces crushed the uprising, and Nagy was abducted, tried in secret, and executed. His ceremonial reburial in 1989 became a turning point in the fall of communism in Hungary.",
+    "aliases": [
+      "nagy"
+    ]
+  },
+  {
+    "id": 66,
+    "slug": "alexander-dubcek",
+    "name": "Alexander Dubček",
+    "difficulty": "Hard",
+    "clues": [
+      "I spent part of my childhood in a cooperative in Soviet Kyrgyzstan.",
+      "I fought in the Slovak National Uprising in 1944.",
+      "After my fall, I was sent to work in the forestry service.",
+      "I returned to public life as chairman of the federal parliament in 1989.",
+      "I promised 'socialism with a human face.'",
+      "I was the Czechoslovak leader of the Prague Spring in 1968."
+    ],
+    "reveal": "Alexander Dubček (1921–1992) was a Slovak politician who became First Secretary of the Czechoslovak Communist Party in 1968. His reforms, known as the Prague Spring, were crushed by a Warsaw Pact invasion in August that year. He returned after the Velvet Revolution in 1989 and died following a car accident in 1992.",
+    "aliases": [
+      "dubcek"
+    ]
+  },
+  {
+    "id": 67,
+    "slug": "conrad-von-hotzendorf",
+    "name": "Franz Conrad von Hötzendorf",
+    "difficulty": "Hard",
+    "clues": [
+      "I carried on a long affair with a married woman, Gina von Reininghaus, whom I later married.",
+      "I was briefly dismissed in 1911 for pushing too hard for war with Italy.",
+      "I urged a preventive war against Serbia again and again.",
+      "My 1914 campaign in Galicia cost my army enormous losses.",
+      "The new Emperor Karl removed me from command in 1917.",
+      "I was Chief of the Austro-Hungarian General Staff at the start of the First World War."
+    ],
+    "reveal": "Franz Conrad von Hötzendorf (1852–1925) was Chief of the General Staff of the Austro-Hungarian Army before and during the First World War. For years he advocated preventive wars against Serbia and Italy, and in 1914 he pressed hard for war. His overambitious campaigns led to heavy losses, and he was dismissed in 1917.",
+    "aliases": [
+      "conrad von hotzendorf",
+      "conrad",
+      "franz conrad"
+    ]
   }
 ]

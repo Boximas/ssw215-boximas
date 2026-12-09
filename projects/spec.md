@@ -77,12 +77,14 @@
   "id": 1,
   "slug": "julius-caesar",
   "name": "Julius Caesar",
+  "difficulty": "Easy",
   "clues": ["...", "...", "...", "...", "...", "..."],
   "reveal": "Julius Caesar (100–44 BC) was a Roman general and statesman...",
   "aliases": ["caesar", "gaius julius caesar"]
 }
 ```
 - `id` MUST be a unique integer; `slug` a unique lowercase, hyphenated string.
+- `difficulty` MUST be exactly `"Easy"`, `"Normal"`, or `"Hard"`.
 - `clues` MUST contain exactly 6 strings, hardest to easiest. `reveal` MUST be 2–4 sentences.
 - `aliases` MUST be a list of strings (MAY be empty), used only server-side by the matcher and the AI prompt. It MUST NOT be sent to the frontend.
 - There MUST be at least 5 figures from different eras and fields.
@@ -93,9 +95,14 @@
 - The `<header>` MUST show `id="stat-played"`, `id="stat-correct"`, and `id="stat-streak"`.
 - `<main id="game">` MUST carry `data-status` with one of: `"idle"`, `"playing"`, `"checking"`, `"confirming"`, `"won"`, `"lost"`. Initial value in HTML MUST be `"idle"`.
 - On desktop, the game section and history section MUST sit side by side in a CSS Grid (2fr 1fr).
+- The home screen MUST provide controls to start a game, view the figure catalog, and resume a preserved active round.
 
 ### 3.3 Components
 - Start panel: `<section id="start-panel">` with a short intro and a "Start Game" button, visible only while `data-status` is "idle".
+- Home navigation: `<button id="home-btn">` returns from a round to the home screen without ending the round; `<button id="resume-btn">` resumes the active round from home.
+- Difficulty setting: `<label for="difficulty-select">Figure difficulty</label>` and `<select id="difficulty-select">` with `Easy`, `Normal`, and `Hard` options. The selected value MUST persist in browser `localStorage`, defaulting to `Normal`.
+- New game action: `<button id="new-game-btn">New Game</button>` MUST appear next to "Resume Game" only when a round is active and the selected difficulty differs from that round's difficulty.
+- Figure catalog: `<button id="figures-btn">` opens `<section id="figures-panel">` on the home screen; `<ul id="figures-list">` lists figure names, and `<button id="figures-home-btn">` returns to the home screen.
 - Progress track: `id="progress"` with `data-revealed` (0–6) and `data-total="6"`, 6 dots, a fill bar, and text "Clue X of 6".
 - Clue list: `<ol id="clue-list">`, each revealed clue an `<li class="clue-card">`.
 - Guess chips: `<ul id="guess-list">`, each wrong guess an `<li class="chip chip--wrong">`.
@@ -116,7 +123,11 @@
 
 ### 3.4 Behavior
 - "Start Game" / "New Round" MUST call `POST /api/rounds`, and on 201 render the round, set `data-status` to "playing", and hide the start, reveal, and suggestion panels.
-- Figures MUST NOT repeat until every figure has been played, even across server restarts.
+- "View Figures" MUST show the catalog only from the home screen. If a round is active, the UI MUST ask "Looking at the list will end your round and count it as a loss. Are you sure?" Canceling MUST preserve the round and not request the catalog. Confirming MUST call `POST /api/figures`, which ends the active round as lost before returning the complete catalog and refreshing history and stats.
+- "Home" MUST hide the round view without changing server round state. If the round is still playing (including a pending suggestion), the home screen MUST offer "Resume Game"; resuming MUST refetch `GET /api/rounds/current` and restore the round, including any pending suggestion. The home screen MUST also be shown after page load when an active round exists.
+- The difficulty selector MUST affect only newly started rounds; changing it MUST NOT alter a playing or resumed round. `POST /api/rounds` MUST receive the selected difficulty. The backend MUST choose only figures whose `difficulty` exactly matches that value. A tier's figures MUST not repeat until every figure of that tier has been played; that history MUST survive restarts.
+- When the selected difficulty differs from the active round, "New Game" MUST appear next to "Resume Game". Clicking it MUST ask for confirmation that the current round will end as a loss. Canceling MUST preserve the active round without starting another; confirming MUST start a round at the selected difficulty, record the old round as lost, and refresh history and stats.
+- The selected difficulty MUST be restored from `localStorage` after reload and default to `Normal` if no supported value is saved.
 - The "Guess" button MUST be disabled while the trimmed input is empty. Submitting an empty guess (e.g. Enter) MUST show "Enter a name first." and MUST NOT send a request.
 - **Loading state:** on submit, the UI MUST set `data-status` to "checking", set `aria-busy="true"` on the form, disable the input, Guess, Skip, and fallback buttons, show `#ai-spinner`, and show "AI is checking your spelling…". When submitting with `ai: false`, the message is "Checking…". All of this MUST be undone when the response (or failure) arrives.
 - Repeating a guess already made this round (case-insensitive, normalized) MUST be rejected by the server with 400 `duplicate_guess`; the UI shows the server message and it costs no clue.
@@ -136,7 +147,7 @@
 - In "won" and "lost", the guess form, skip, and confirm buttons MUST be disabled until "New Round".
 - Buttons MUST have distinct `:hover`, `:focus-visible`, `:active`, and `:disabled` states in `style.css`.
 - New clue cards and the suggestion panel SHOULD animate in; the progress fill SHOULD transition smoothly.
-- On page load, the UI MUST call `GET /api/rounds`, then `GET /api/rounds/current`. If a round is playing it MUST resume; if it has a `pending_suggestion`, it MUST resume in the "confirming" state with the suggestion panel populated.
+- On page load, the UI MUST call `GET /api/rounds`, then `GET /api/rounds/current`. If a round is playing, it MUST show the home screen with "Resume Game"; resuming MUST restore the round. If it has a `pending_suggestion`, resuming MUST restore the "confirming" state with the suggestion panel populated.
 - "Remove" on a history card MUST call `DELETE /api/rounds/<id>`; on 204 the card is removed and stats refreshed.
 - The DOM MUST always be rendered from the server's response, never from values the frontend calculated.
 
@@ -163,27 +174,28 @@
 ```
 
 ### 3.7 SQLite Schema
-- Database file: `backend/mystery_figure.db`. `init_db()` MUST run `schema.sql` (`CREATE TABLE IF NOT EXISTS`), migrate, and seed `figures` only when empty.
-- `figures`: id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT NOT NULL UNIQUE, name TEXT NOT NULL, clues_json TEXT NOT NULL, reveal TEXT NOT NULL, aliases_json TEXT NOT NULL DEFAULT '[]'.
-- `rounds`: id INTEGER PRIMARY KEY AUTOINCREMENT, figure_id INTEGER NOT NULL REFERENCES figures(id), status TEXT NOT NULL DEFAULT 'playing' CHECK (status IN ('playing','won','lost')), clues_revealed INTEGER NOT NULL DEFAULT 1 CHECK (clues_revealed BETWEEN 1 AND 6), guesses_json TEXT NOT NULL DEFAULT '[]', score INTEGER CHECK (score IS NULL OR score BETWEEN 0 AND 6), created_at TEXT NOT NULL, finished_at TEXT, **pending_guess TEXT, pending_json TEXT, ai_assisted INTEGER NOT NULL DEFAULT 0 CHECK (ai_assisted IN (0,1))**.
+- Database file: `backend/mystery_figure.db`. `init_db()` MUST run `schema.sql` (`CREATE TABLE IF NOT EXISTS`), migrate, and synchronize figure seed rows idempotently: insert missing figures and update difficulty tags from `seed_figures.json` without deleting existing figures or rounds.
+- `figures`: id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT NOT NULL UNIQUE, name TEXT NOT NULL, difficulty TEXT NOT NULL DEFAULT 'Normal' CHECK (difficulty IN ('Easy','Normal','Hard')), clues_json TEXT NOT NULL, reveal TEXT NOT NULL, aliases_json TEXT NOT NULL DEFAULT '[]'.
+- `rounds`: id INTEGER PRIMARY KEY AUTOINCREMENT, figure_id INTEGER NOT NULL REFERENCES figures(id), status TEXT NOT NULL DEFAULT 'playing' CHECK (status IN ('playing','won','lost')), clues_revealed INTEGER NOT NULL DEFAULT 1 CHECK (clues_revealed BETWEEN 1 AND 6), guesses_json TEXT NOT NULL DEFAULT '[]', score INTEGER CHECK (score IS NULL OR score BETWEEN 0 AND 6), created_at TEXT NOT NULL, finished_at TEXT, **pending_guess TEXT, pending_json TEXT, ai_assisted INTEGER NOT NULL DEFAULT 0 CHECK (ai_assisted IN (0,1)), streak_neutral INTEGER NOT NULL DEFAULT 0 CHECK (streak_neutral IN (0,1))**.
 - "Confirming" is not a database status: a round is awaiting confirmation when `status = 'playing'` and `pending_json IS NOT NULL`. `pending_json` holds a serialized `GuessSuggestion`.
-- **Migration:** `init_db()` MUST read `PRAGMA table_info(rounds)` and run a fixed literal `ALTER TABLE rounds ADD COLUMN ...` statement for each of the three new columns that is missing, so a Sprint 2 database upgrades without data loss.
+- **Migration:** `init_db()` MUST read `PRAGMA table_info(figures)` and `PRAGMA table_info(rounds)` and run a fixed literal `ALTER TABLE` for any missing `figures.difficulty` and each pending/AI/streak round column, so existing databases upgrade without data loss.
 - Rows MUST be converted via `sqlite3.Row` and JSON columns decoded with `json.loads`. All data MUST survive a restart.
 
 ### 3.8 API Endpoints
-- Round object: `{id, status, clues_revealed, total_clues: 6, clues: [revealed only], guesses, score, correct, figure, ai_assisted, pending_suggestion, created_at, finished_at}`.
+- Round object: `{id, status, difficulty, clues_revealed, total_clues: 6, clues: [revealed only], guesses, score, correct, figure, ai_assisted, pending_suggestion, created_at, finished_at}`.
   - While playing: `score`, `correct`, `figure` are null; `ai_assisted` is false; `pending_suggestion` is a `GuessSuggestion` or null.
   - When finished: `clues` holds all 6, `figure` is `{slug, name, reveal}`, `pending_suggestion` is null.
-- Stats object: `{played, correct, streak}` (AI-assisted wins count as correct).
+- Stats object: `{played, correct, streak}` (AI-assisted wins count as correct). `played` includes all finished rounds; `streak` skips rounds ended by starting a confirmed new game, but resets on other losses.
 - Guess result object: `{"outcome": "correct"|"wrong"|"suggestion", "match": true|false|null, "round": {...}}` (`match` is null for `suggestion`).
 
 | Method & path | Success | Errors |
 |---|---|---|
 | `GET /` | 200 index.html | |
+| `POST /api/figures` | 200 `{figures: [{name, difficulty}]}` after ending any confirmed active round as lost | 400, 409 |
 | `GET /api/rounds` | 200 `{rounds: [finished, newest first], stats}` | |
 | `GET /api/rounds/current` | 200 `{round: {...} or null}` | |
 | `GET /api/rounds/<int:id>` | 200 round | 404 |
-| `POST /api/rounds` | 201 round | |
+| `POST /api/rounds` | 201 round | 400, 409 |
 | `POST /api/rounds/<int:id>/guesses` — **the single AI route** | 200 guess result | 400, 404, 409, 502, 503, 504 |
 | `POST /api/rounds/<int:id>/confirmation` — **new, no AI** | 200 guess result (`correct` or `wrong`) | 400, 404, 409 |
 | `POST /api/rounds/<int:id>/skip` | 200 round | 400, 404, 409 |
@@ -192,9 +204,11 @@
 
 - Request body for guesses: `{"guess": str, "ai": bool (optional, default true)}`.
 - Request body for confirmation: `{"accept": bool}`.
+- Request body for viewing figures: `{"confirm_end_round": bool}`.
+- Request body for starting a round: `{"difficulty": "Easy"|"Normal"|"Hard", "confirm_end_round": bool}`.
 
 ### 3.9 Server-Side Rules
-- **Starting a round:** any round still playing (including one awaiting confirmation) MUST first be finished as "lost", score 0, pending columns cleared. The new figure is chosen at random among the figures with the fewest rounds played.
+- **Starting a round:** validate the JSON body, exact difficulty value, and boolean `confirm_end_round` before changing any round; return 400 `invalid_body`, `invalid_difficulty`, or `invalid_confirmation` for invalid/missing values without ending a round. If a round is playing and `confirm_end_round` is false, return 409 `active_round_confirmation_required` without changing it. Otherwise, any round still playing (including one awaiting confirmation) MUST be finished as "lost", score 0, pending columns cleared, and marked `streak_neutral = 1` so changing difficulty does not break the win streak. Choose randomly among figures with the selected exact difficulty and the fewest rounds played.
 - **Guess validation** (in this order; none costs a clue):
   1. 400 `invalid_body` (missing / non-JSON / not an object)
   2. 400 `invalid_guess` (missing or not a string), field `guess`
@@ -217,6 +231,7 @@
   - `accept: false` → treated exactly like a `wrong` guess using `pending_guess`, pending columns cleared → outcome `wrong`.
 - **Skip:** 400 `round_finished` if not playing; 409 `confirmation_pending` if pending; 400 `no_more_clues` at 6; otherwise clues_revealed + 1.
 - **Give Up:** 404 `round_not_found`; 400 `round_finished` if not playing; 409 `confirmation_pending` if pending; 400 `give_up_too_early` before clue 6; otherwise status becomes `"lost"`, score becomes 0, `finished_at` is set, pending columns are cleared, and the reveal is returned.
+- **View Figures:** the frontend MUST require confirmation before sending the request if a round is active. `POST /api/figures` MUST return 400 `invalid_body` if the body is not a JSON object; 400 `invalid_confirmation` if `confirm_end_round` is missing or not a boolean; and 409 `active_round_confirmation_required` if a round is active but confirmation is false. With confirmation true, it MUST atomically mark every playing round lost with score 0, set `finished_at`, clear pending columns, reset `ai_assisted`, and then return the full catalog as `{"figures": [{"name": ..., "difficulty": ...}]}`. With no active round and confirmation false, it returns the full catalog without changing finished rounds.
 - **Delete:** 404 if missing; 400 `round_in_progress` if playing; otherwise delete and 204.
 - Unknown `/api/...` paths → JSON 404 `not_found`; wrong method → JSON 405 `method_not_allowed`.
 
@@ -336,7 +351,7 @@ Rules:
 - [x] The "Guess" button stays disabled for empty or whitespace input.
 - [x] Entering only a surname (e.g. "Caesar") is marked correct **without an AI call** (log shows `ai=skipped` or no AI step).
 - [x] The skip button is disabled at "Clue 6 of 6".
-- [x] No figure repeats until all have been played, even across restarts.
+- [x] No figure repeats within the selected difficulty until every figure at that difficulty has been played, even across restarts.
 - [x] Posting `{}`, `{"guess": ""}`, `{"guess": 42}`, or a 61-character guess returns 400 with the right code and field.
 - [x] Unknown `/api/` path → JSON 404; forced exception → JSON 500 with no stack trace.
 - [x] Refreshing mid-round resumes the same round.
@@ -366,6 +381,21 @@ Rules:
 - [x] The Give Up button appears only after all 6 clues are revealed.
 - [x] Posting give-up before clue 6 returns 400 `give_up_too_early`.
 - [x] Give-up on clue 6 ends the round as lost with score 0 and reveals the figure.
+- [x] The home screen can open a catalog of figure names and return from the catalog.
+- [x] Returning home preserves an active round and offers a Resume Game action.
+- [x] Viewing the catalog with an active round requires confirmation; confirming ends the round as a loss before returning all figure names.
+- [x] Canceling the catalog confirmation leaves the active round unchanged.
+- [x] `POST /api/figures` rejects an unconfirmed active round with 409 and does not change it.
+
+### 4.3 Difficulty Setting
+- [x] Each seeded figure is tagged Easy, Normal, or Hard, and database migration preserves old rounds while applying tags and adding missing seeded figures.
+- [x] The home screen defaults to Normal and remembers the selected difficulty after reload.
+- [x] Starting a round selects only figures tagged with the chosen exact difficulty.
+- [x] Figures within a difficulty tier do not repeat until the entire tier has been played.
+- [x] Changing difficulty while a round is active does not alter that round; the new setting applies to the next round.
+- [x] Changing difficulty during a round shows "New Game" beside "Resume Game"; canceling confirmation preserves the round.
+- [x] Confirming "New Game" marks the previous round lost and starts a round at the selected difficulty.
+- [x] `POST /api/rounds` rejects an unconfirmed active round with 409 and preserves it.
 
 ## 5. Commit Plan
 1. Add openai, pydantic, and python-dotenv to requirements and create .env.example

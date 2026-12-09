@@ -2,6 +2,7 @@ CREATE TABLE IF NOT EXISTS figures (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     slug TEXT NOT NULL UNIQUE,
     name TEXT NOT NULL,
+    difficulty TEXT NOT NULL DEFAULT 'Normal' CHECK (difficulty IN ('Easy', 'Normal', 'Hard')),
     clues_json TEXT NOT NULL,
     reveal TEXT NOT NULL,
     aliases_json TEXT NOT NULL DEFAULT '[]'
@@ -18,5 +19,6 @@ CREATE TABLE IF NOT EXISTS rounds (
     finished_at TEXT,
     pending_guess TEXT,
     pending_json TEXT,
-    ai_assisted INTEGER NOT NULL DEFAULT 0 CHECK (ai_assisted IN (0,1))
+    ai_assisted INTEGER NOT NULL DEFAULT 0 CHECK (ai_assisted IN (0,1)),
+    streak_neutral INTEGER NOT NULL DEFAULT 0 CHECK (streak_neutral IN (0,1))
 );

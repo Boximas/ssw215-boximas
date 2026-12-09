@@ -1,5 +1,9 @@
 const game = document.getElementById("game");
 const startPanel = document.getElementById("start-panel");
+const figuresPanel = document.getElementById("figures-panel");
+const figuresList = document.getElementById("figures-list");
+const figuresNote = document.getElementById("figures-note");
+const difficultySelect = document.getElementById("difficulty-select");
 const roundContent = document.getElementById("round-content");
 const revealPanel = document.getElementById("reveal-panel");
 const revealName = document.getElementById("reveal-name");
@@ -15,6 +19,11 @@ const guessBtn = document.getElementById("guess-btn");
 const skipBtn = document.getElementById("skip-btn");
 const giveUpBtn = document.getElementById("give-up-btn");
 const startBtn = document.getElementById("start-btn");
+const resumeBtn = document.getElementById("resume-btn");
+const newGameBtn = document.getElementById("new-game-btn");
+const figuresBtn = document.getElementById("figures-btn");
+const figuresHomeBtn = document.getElementById("figures-home-btn");
+const homeBtn = document.getElementById("home-btn");
 const newRoundBtn = document.getElementById("new-round-btn");
 const statusMsg = document.getElementById("status-msg");
 const statPlayed = document.getElementById("stat-played");
@@ -33,6 +42,10 @@ const confirmNoBtn = document.getElementById("confirm-no-btn");
 
 let currentRound = null;
 let fallbackGuess = null;
+const storedDifficulty = localStorage.getItem("mysteryFigureDifficulty");
+if (["Easy", "Normal", "Hard"].includes(storedDifficulty)) {
+  difficultySelect.value = storedDifficulty;
+}
 
 async function apiRequest(method, path, body) {
   const controller = new AbortController();
@@ -70,6 +83,9 @@ function updateControls() {
   const isPlaying = status === "playing";
   const isChecking = status === "checking";
   const isConfirming = status === "confirming";
+  const canResume = currentRound?.status === "playing";
+  const difficultyChanged =
+    canResume && difficultySelect.value !== currentRound.difficulty;
 
   guessInput.disabled = !isPlaying;
   guessBtn.disabled =
@@ -95,6 +111,16 @@ function updateControls() {
       currentRound.clues_revealed < currentRound.total_clues
   );
   startBtn.disabled = isChecking;
+  startBtn.classList.toggle("hidden", canResume);
+  resumeBtn.disabled = isChecking;
+  resumeBtn.classList.toggle("hidden", !canResume);
+  newGameBtn.disabled = isChecking;
+  newGameBtn.classList.toggle("hidden", !difficultyChanged);
+  figuresBtn.disabled = isChecking;
+  figuresHomeBtn.disabled = isChecking;
+  difficultySelect.disabled = isChecking;
+  homeBtn.disabled = isChecking;
+  homeBtn.classList.toggle("hidden", status === "idle");
   newRoundBtn.disabled = isChecking;
   aiFallbackBtn.disabled = !isPlaying || isChecking;
   confirmYesBtn.disabled = isChecking;
@@ -199,6 +225,7 @@ function renderRound(round) {
   }
 
   startPanel.classList.add("hidden");
+  figuresPanel.classList.add("hidden");
   roundContent.classList.remove("hidden");
   aiFallbackBtn.classList.add("hidden");
   fallbackGuess = null;
@@ -261,6 +288,7 @@ function setIdle() {
   currentRound = null;
   game.dataset.status = "idle";
   startPanel.classList.remove("hidden");
+  figuresPanel.classList.add("hidden");
   roundContent.classList.add("hidden");
   revealPanel.classList.add("hidden");
   clearSuggestion();
@@ -276,6 +304,137 @@ function setIdle() {
     dot.classList.remove("is-active");
   });
   updateControls();
+}
+
+function showHome() {
+  game.dataset.status = "idle";
+  startPanel.classList.remove("hidden");
+  figuresPanel.classList.add("hidden");
+  roundContent.classList.add("hidden");
+  revealPanel.classList.add("hidden");
+  suggestionPanel.classList.add("hidden");
+  aiFallbackBtn.classList.add("hidden");
+  aiSpinner.classList.add("hidden");
+  updateControls();
+}
+
+async function showFigures() {
+  const activeResponse = await apiRequest("GET", "/api/rounds/current");
+  if (activeResponse.status !== 200 || !activeResponse.data) {
+    setStatus("The active round could not be checked. Please try again.", true);
+    return;
+  }
+  currentRound = activeResponse.data.round;
+  let confirmedActiveRound = currentRound?.status === "playing";
+
+  if (
+    confirmedActiveRound &&
+    !window.confirm(
+      "Looking at the list will end your round and count it as a loss. Are you sure?"
+    )
+  ) {
+    updateControls();
+    return;
+  }
+
+  game.dataset.status = "checking";
+  if (confirmedActiveRound) setStatus("Ending your round…");
+  updateControls();
+
+  let response = await apiRequest("POST", "/api/figures", {
+    confirm_end_round: confirmedActiveRound,
+  });
+  if (
+    response.status === 409 &&
+    response.data?.error?.code === "active_round_confirmation_required"
+  ) {
+    const latest = await apiRequest("GET", "/api/rounds/current");
+    if (latest.status !== 200 || !latest.data) {
+      game.dataset.status = "idle";
+      updateControls();
+      setStatus("The active round could not be checked. Please try again.", true);
+      return;
+    }
+    currentRound = latest.data.round;
+    confirmedActiveRound = currentRound?.status === "playing";
+    game.dataset.status = "idle";
+    updateControls();
+    if (
+      confirmedActiveRound &&
+      !window.confirm(
+        "Looking at the list will end your round and count it as a loss. Are you sure?"
+      )
+    ) {
+      return;
+    }
+    game.dataset.status = "checking";
+    if (confirmedActiveRound) setStatus("Ending your round…");
+    updateControls();
+    response = await apiRequest("POST", "/api/figures", {
+      confirm_end_round: confirmedActiveRound,
+    });
+  }
+
+  if (response.status !== 200 || !response.data) {
+    game.dataset.status = "idle";
+    updateControls();
+    if (currentRound?.status === "playing") {
+      setStatus(response.data?.error?.message || "The figure list could not be loaded. Please try again.", true);
+      return;
+    }
+    setStatus("The figure list could not be loaded. Please try again.", true);
+    return;
+  }
+  if (confirmedActiveRound) {
+    currentRound = null;
+  }
+  game.dataset.status = "idle";
+  updateControls();
+
+  let historyRefreshed = true;
+  if (confirmedActiveRound) {
+    historyRefreshed = await refreshHistory();
+  }
+  figuresList.replaceChildren();
+  response.data.figures.forEach((figure) => {
+    const item = document.createElement("li");
+    item.className = "figure-card";
+    const name = document.createElement("span");
+    name.textContent = figure.name;
+    const difficulty = document.createElement("span");
+    difficulty.className = "badge";
+    difficulty.textContent = figure.difficulty;
+    item.append(name, difficulty);
+    figuresList.appendChild(item);
+  });
+  figuresNote.textContent = "";
+  startPanel.classList.add("hidden");
+  figuresPanel.classList.remove("hidden");
+  updateControls();
+  if (historyRefreshed) {
+    setStatus("");
+  } else {
+    setStatus("The figure list loaded, but session history could not be refreshed.", true);
+  }
+}
+
+async function resumeRound() {
+  const response = await apiRequest("GET", "/api/rounds/current");
+  if (response.status !== 200 || !response.data) {
+    await handleRequestError(response);
+    return;
+  }
+  if (!response.data.round) {
+    setIdle();
+    setStatus("There is no active round to resume.", true);
+    return;
+  }
+  renderRound(response.data.round);
+  setStatus(
+    response.data.round.pending_suggestion
+      ? "Close! Confirm your answer below."
+      : "Your round has been resumed."
+  );
 }
 
 async function handleRequestError(response) {
@@ -335,17 +494,79 @@ async function handleRequestError(response) {
 }
 
 async function startRound() {
+  const isAbandoningRound = currentRound?.status === "playing";
+  if (
+    isAbandoningRound &&
+    !window.confirm(
+      "Starting a new game will end your current round and count it as a loss. Are you sure?"
+    )
+  ) {
+    return;
+  }
+
   game.dataset.status = "checking";
   startPanel.classList.add("hidden");
-  setStatus("Starting a new round…");
+  figuresPanel.classList.add("hidden");
+  setStatus(
+    isAbandoningRound ? "Ending your round…" : "Starting a new round…"
+  );
   updateControls();
-  const response = await apiRequest("POST", "/api/rounds");
+  let response = await apiRequest("POST", "/api/rounds", {
+    difficulty: difficultySelect.value,
+    confirm_end_round: isAbandoningRound,
+  });
+  if (
+    response.status === 409 &&
+    response.data?.error?.code === "active_round_confirmation_required"
+  ) {
+    const activeResponse = await apiRequest("GET", "/api/rounds/current");
+    if (activeResponse.status !== 200 || !activeResponse.data) {
+      game.dataset.status = "idle";
+      startPanel.classList.remove("hidden");
+      updateControls();
+      setStatus("The active round could not be checked. Please try again.", true);
+      return;
+    }
+    currentRound = activeResponse.data.round;
+    if (
+      currentRound &&
+      !window.confirm(
+        "Starting a new game will end your current round and count it as a loss. Are you sure?"
+      )
+    ) {
+      game.dataset.status = "idle";
+      startPanel.classList.remove("hidden");
+      updateControls();
+      return;
+    }
+    game.dataset.status = "checking";
+    setStatus(
+      currentRound ? "Ending your round…" : "Starting a new round…"
+    );
+    updateControls();
+    response = await apiRequest("POST", "/api/rounds", {
+      difficulty: difficultySelect.value,
+      confirm_end_round: Boolean(currentRound),
+    });
+  }
   if (response.status !== 201 || !response.data) {
-    await handleRequestError(response);
+    game.dataset.status = "idle";
+    if (currentRound?.status === "playing") {
+      startPanel.classList.remove("hidden");
+      updateControls();
+      setStatus(
+        response.data?.error?.message ||
+          "Something went wrong on the server. Please try again.",
+        true
+      );
+    } else {
+      await handleRequestError(response);
+    }
     return;
   }
   renderRound(response.data);
   setStatus("Make your guess.");
+  await refreshHistory();
 }
 
 async function submitGuess(event, useAi = true) {
@@ -476,6 +697,29 @@ async function removeHistoryRound(roundId, button) {
 }
 
 startBtn.addEventListener("click", startRound);
+difficultySelect.addEventListener("change", () => {
+  localStorage.setItem("mysteryFigureDifficulty", difficultySelect.value);
+  updateControls();
+});
+resumeBtn.addEventListener("click", resumeRound);
+newGameBtn.addEventListener("click", startRound);
+figuresBtn.addEventListener("click", showFigures);
+figuresHomeBtn.addEventListener("click", () => {
+  showHome();
+  setStatus(
+    currentRound?.status === "playing"
+      ? "Your round is saved. Resume when you are ready."
+      : "Choose a figure to begin."
+  );
+});
+homeBtn.addEventListener("click", () => {
+  showHome();
+  setStatus(
+    currentRound?.status === "playing"
+      ? "Your round is saved. Resume when you are ready."
+      : "Choose a figure to begin."
+  );
+});
 newRoundBtn.addEventListener("click", startRound);
 guessForm.addEventListener("submit", submitGuess);
 guessInput.addEventListener("input", () => {
@@ -515,12 +759,9 @@ async function initialize() {
     return;
   }
   if (response.data.round) {
-    renderRound(response.data.round);
-    setStatus(
-      response.data.round.pending_suggestion
-        ? "Close! Confirm your answer below."
-        : "Your round has been resumed."
-    );
+    currentRound = response.data.round;
+    showHome();
+    setStatus("Your round is saved. Resume when you are ready.");
   } else {
     setIdle();
     setStatus("Choose a figure to begin.");

@@ -26,6 +26,15 @@ def connect() -> Iterator[sqlite3.Connection]:
 def init_db() -> None:
     with connect() as connection:
         connection.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
+        figure_columns = {
+            row["name"]
+            for row in connection.execute("PRAGMA table_info(figures)").fetchall()
+        }
+        if "difficulty" not in figure_columns:
+            connection.execute(
+                "ALTER TABLE figures ADD COLUMN difficulty TEXT NOT NULL DEFAULT 'Normal' "
+                "CHECK (difficulty IN ('Easy', 'Normal', 'Hard'))"
+            )
         round_columns = {
             row["name"]
             for row in connection.execute("PRAGMA table_info(rounds)").fetchall()
@@ -38,31 +47,39 @@ def init_db() -> None:
                 "ALTER TABLE rounds ADD COLUMN ai_assisted INTEGER NOT NULL DEFAULT 0 "
                 "CHECK (ai_assisted IN (0,1))",
             ),
+            (
+                "streak_neutral",
+                "ALTER TABLE rounds ADD COLUMN streak_neutral INTEGER NOT NULL DEFAULT 0 "
+                "CHECK (streak_neutral IN (0,1))",
+            ),
         )
         for column_name, statement in migrations:
             if column_name not in round_columns:
                 connection.execute(statement)
-        figure_count = connection.execute("SELECT COUNT(*) FROM figures").fetchone()[0]
-        if figure_count == 0:
-            figures = json.loads(SEED_PATH.read_text(encoding="utf-8"))
-            connection.executemany(
-                """
-                INSERT INTO figures
-                    (id, slug, name, clues_json, reveal, aliases_json)
-                VALUES (?, ?, ?, ?, ?, ?)
-                """,
-                [
-                    (
-                        figure["id"],
-                        figure["slug"],
-                        figure["name"],
-                        json.dumps(figure["clues"], ensure_ascii=False),
-                        figure["reveal"],
-                        json.dumps(figure["aliases"], ensure_ascii=False),
-                    )
-                    for figure in figures
-                ],
-            )
+        figures = json.loads(SEED_PATH.read_text(encoding="utf-8"))
+        connection.executemany(
+            """
+            INSERT OR IGNORE INTO figures
+                (id, slug, name, difficulty, clues_json, reveal, aliases_json)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            """,
+            [
+                (
+                    figure["id"],
+                    figure["slug"],
+                    figure["name"],
+                    figure["difficulty"],
+                    json.dumps(figure["clues"], ensure_ascii=False),
+                    figure["reveal"],
+                    json.dumps(figure["aliases"], ensure_ascii=False),
+                )
+                for figure in figures
+            ],
+        )
+        connection.executemany(
+            "UPDATE figures SET difficulty = ? WHERE slug = ?",
+            [(figure["difficulty"], figure["slug"]) for figure in figures],
+        )
 
 
 def figure_from_row(row: sqlite3.Row) -> dict:

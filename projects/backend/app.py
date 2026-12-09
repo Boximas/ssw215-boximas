@@ -59,6 +59,7 @@ def public_round(round_data: dict) -> dict:
     return {
         "id": round_data["id"],
         "status": round_data["status"],
+        "difficulty": figure["difficulty"],
         "clues_revealed": round_data["clues_revealed"],
         "total_clues": len(figure["clues"]),
         "clues": clues,
@@ -93,6 +94,8 @@ def stats_and_history():
         "streak": 0,
     }
     for round_data in rounds:
+        if round_data["streak_neutral"]:
+            continue
         if round_data["status"] != "won":
             break
         stats["streak"] += 1
@@ -119,6 +122,53 @@ def rounds():
     return jsonify({"rounds": finished_rounds, "stats": stats}), 200
 
 
+@app.post("/api/figures")
+def figures():
+    body = request.get_json(silent=True)
+    if not isinstance(body, dict):
+        return error_response("invalid_body", "A JSON object is required.", 400)
+    confirm_end_round = body.get("confirm_end_round")
+    if not isinstance(confirm_end_round, bool):
+        return error_response(
+            "invalid_confirmation",
+            "Confirm end round must be a boolean.",
+            400,
+            "confirm_end_round",
+        )
+
+    now = timestamp()
+    with db.connect() as connection:
+        active_round = connection.execute(
+            "SELECT id FROM rounds WHERE status = 'playing' LIMIT 1"
+        ).fetchone()
+        if active_round and not confirm_end_round:
+            return error_response(
+                "active_round_confirmation_required",
+                "Confirm ending the active round before viewing the figure list.",
+                409,
+            )
+        connection.execute(
+            """
+            UPDATE rounds
+            SET status = 'lost', score = 0, finished_at = ?,
+                pending_guess = NULL, pending_json = NULL, ai_assisted = 0
+            WHERE status = 'playing'
+            """,
+            (now,),
+        )
+        rows = connection.execute(
+            "SELECT name, difficulty FROM figures ORDER BY name"
+        ).fetchall()
+    return jsonify(
+        {
+            "figures": [
+                {"name": row["name"], "difficulty": row["difficulty"]}
+                for row in rows
+            ]
+        }
+    ), 200
+
+
 @app.get("/api/rounds/current")
 def current_round():
     with db.connect() as connection:
@@ -139,27 +189,72 @@ def round_detail(round_id: int):
 
 @app.post("/api/rounds")
 def create_round():
+    body = request.get_json(silent=True)
+    if not isinstance(body, dict):
+        return error_response("invalid_body", "A JSON object is required.", 400)
+    difficulty = body.get("difficulty")
+    if not isinstance(difficulty, str):
+        return error_response(
+            "invalid_difficulty",
+            "Choose Easy, Normal, or Hard.",
+            400,
+            "difficulty",
+        )
+    difficulty = difficulty.strip()
+    if difficulty not in {"Easy", "Normal", "Hard"}:
+        return error_response(
+            "invalid_difficulty",
+            "Choose Easy, Normal, or Hard.",
+            400,
+            "difficulty",
+        )
+    confirm_end_round = body.get("confirm_end_round")
+    if not isinstance(confirm_end_round, bool):
+        return error_response(
+            "invalid_confirmation",
+            "Confirm end round must be a boolean.",
+            400,
+            "confirm_end_round",
+        )
+
     now = timestamp()
     with db.connect() as connection:
-        connection.execute(
-            """
-            UPDATE rounds
-            SET status = 'lost', score = 0, finished_at = ?,
-                pending_guess = NULL, pending_json = NULL, ai_assisted = 0
-            WHERE status = 'playing'
-            """,
-            (now,),
-        )
+        active_round = connection.execute(
+            "SELECT id FROM rounds WHERE status = 'playing' LIMIT 1"
+        ).fetchone()
+        if active_round and not confirm_end_round:
+            return error_response(
+                "active_round_confirmation_required",
+                "Confirm ending the active round before starting a new one.",
+                409,
+            )
         figures = connection.execute(
             """
             SELECT figures.*, COUNT(rounds.id) AS played_count
             FROM figures
             LEFT JOIN rounds ON rounds.figure_id = figures.id
+            WHERE figures.difficulty = ?
             GROUP BY figures.id
-            """
+            """,
+            (difficulty,),
         ).fetchall()
         if not figures:
-            raise RuntimeError("No figures are available to start a round.")
+            return error_response(
+                "no_figures_for_difficulty",
+                "No figures are available at that difficulty.",
+                400,
+                "difficulty",
+            )
+        connection.execute(
+            """
+            UPDATE rounds
+            SET status = 'lost', score = 0, finished_at = ?,
+                pending_guess = NULL, pending_json = NULL, ai_assisted = 0,
+                streak_neutral = 1
+            WHERE status = 'playing'
+            """,
+            (now,),
+        )
         least_played = min(figure["played_count"] for figure in figures)
         candidates = [
             db.figure_from_row(figure)

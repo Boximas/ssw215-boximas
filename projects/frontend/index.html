@@ -12,6 +12,9 @@
       <div class="brand">
         <h1>Mystery Figure</h1>
       </div>
+      <button id="home-btn" type="button" class="btn btn--secondary hidden">
+        Home
+      </button>
       <div class="stats" aria-label="Session statistics">
         <div class="stat">
           <span class="stat__label">Played</span>
@@ -39,8 +42,36 @@
               A historical figure is waiting behind a trail of clues. Read the hints,
               make your best guess, and see if you can crack the case.
             </p>
+            <div class="difficulty-control">
+              <label for="difficulty-select">Figure difficulty</label>
+              <select id="difficulty-select" class="difficulty-select">
+                <option value="Easy">Easy</option>
+                <option value="Normal" selected>Normal</option>
+                <option value="Hard">Hard</option>
+              </select>
+            </div>
             <button id="start-btn" type="button" class="btn btn--primary">
               Start Game
+            </button>
+            <div class="home-round-actions">
+              <button id="resume-btn" type="button" class="btn btn--primary hidden">
+                Resume Game
+              </button>
+              <button id="new-game-btn" type="button" class="btn btn--secondary hidden">
+                New Game
+              </button>
+            </div>
+            <button id="figures-btn" type="button" class="btn btn--secondary">
+              View Figures
+            </button>
+          </section>
+
+          <section id="figures-panel" class="panel-surface figures-panel hidden" aria-labelledby="figures-heading">
+            <h3 id="figures-heading">Figures in the Game</h3>
+            <p id="figures-note" class="figures-note"></p>
+            <ul id="figures-list" class="figures-list"></ul>
+            <button id="figures-home-btn" type="button" class="btn btn--secondary">
+              Back to Home
             </button>
           </section>
 
